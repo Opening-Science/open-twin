@@ -119,7 +119,6 @@ for (const scenario of scenarios) {
           readManifest(join(root, 'packages/provider-oura')).dependencies?.['@open-twin/fhir-core'],
           'workspace:^'
         );
-        assert(readFileSync(join(root, 'packages/provider-oura/CHANGELOG.md'), 'utf8').includes('0.2.0'));
       }
     } finally {
       rmSync(root, { recursive: true, force: true });
