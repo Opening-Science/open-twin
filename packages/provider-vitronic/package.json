@@ -38,7 +38,7 @@
   "dependencies": {
     "@open-twin/fhir-core": "workspace:^",
     "@types/fhir": "0.0.44",
-    "@types/node": ">=26.6.6",
+    "@types/node": ">=26.6.11",
     "zod": "4.6.7"
   },
   "devDependencies": {
@@ -48,7 +48,7 @@
     "reflect-metadata": "0.2.2",
     "tsup": "9.0.0",
     "typescript": "5.9.3",
-    "vitest": "5.1.1"
+    "vitest": "5.1.2"
   },
   "repository": {
     "type": "git",
