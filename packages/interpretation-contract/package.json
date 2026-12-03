@@ -38,12 +38,12 @@
     "@open-twin/provider-oura": "workspace:*",
     "@open-twin/provider-vitronic": "workspace:*",
     "@open-twin/provider-whoop": "workspace:*",
-    "@types/node": "26.6.6",
+    "@types/node": "26.6.11",
     "json-schema-to-typescript": "16.0.0",
     "tsup": "9.0.0",
     "tsx": "4.23.15",
     "typescript": "5.9.3",
-    "vitest": "5.1.1"
+    "vitest": "5.1.2"
   },
   "keywords": [
     "open-twin",
