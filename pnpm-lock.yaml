@@ -48,8 +48,8 @@ importers:
         specifier: 5.9.3
         version: 5.9.3
       verdaccio:
-        specifier: 7.1.2
-        version: 7.1.2(bare-buffer@3.7.3)(supports-color@7.2.0)(typanion@3.14.0)
+        specifier: 7.1.3
+        version: 7.1.3(bare-buffer@3.7.4)(supports-color@7.2.0)(typanion@3.14.0)
 
   packages/aggregate:
     dependencies:
@@ -1371,92 +1371,92 @@ packages:
   '@types/semver@7.8.0':
     resolution: {integrity: sha512-1mAINjtQCXXeLkJ9ehXkwOcBpqtLxiVtKhpUf83DdRNdQKV0iXZpaHYqRr7nj+wvxuJzoAmAwXI+sCNMv1CzLQ==}
 
-  '@verdaccio/api@9.0.0-next-9.46':
-    resolution: {integrity: sha512-4GksJvMdWl2m5dQ4hAgCHzVR3+bLLGjAmGsI3ZucdLxZkV0qYmdRL+QdxxKBZ+K2xyFiWzx2YLhO8fi9PSTK8A==}
+  '@verdaccio/api@9.0.0-next-9.47':
+    resolution: {integrity: sha512-il5dWGdNrDT60T+lETf1PhxproWuvbHDhJJqYrbUyZVubOBOKxpPSvtiLUJ3JePmIFivykqqMxA2WJEPomYD7A==}
     engines: {node: '>=24'}
 
-  '@verdaccio/auth@9.0.0-next-9.46':
-    resolution: {integrity: sha512-lXnSzdHrtima51qQmoc+XWpCBLvYBar00Q4AjRoackI4TV58rJEU2taB86fbMtD3rhHd7J3xQy0/eUzR/3pvkA==}
+  '@verdaccio/auth@9.0.0-next-9.47':
+    resolution: {integrity: sha512-Ag5OIJzzRAHZiUCl/V9eqcXbFNCQGZY3GMNstr/UflDi4L6s4V5wlxY6nCxtnBwao53LTnPKY1qe/oEEnENTVA==}
     engines: {node: '>=24'}
 
-  '@verdaccio/cli@9.0.0-next-9.46':
-    resolution: {integrity: sha512-qidowLCs/o0JhSNFDlO/7CHjP5IDHO7ytbhTXafPQhLLDcUecS4CuXH0ZFTt4C42ZcJsVo8ZSJ0Tr/jk64f50A==}
+  '@verdaccio/cli@9.0.0-next-9.47':
+    resolution: {integrity: sha512-uta/6YwNNM4EbnpUmBc5OBXOqOc5ACVwwAKnxMcrd8SNtKRYBcXOQs+/lRGrPIsyPaehYHRkv7b6zK/rxAgmXw==}
     engines: {node: '>=24'}
     hasBin: true
 
-  '@verdaccio/config@9.0.0-next-9.46':
-    resolution: {integrity: sha512-/bB5vApiiIFm2L45tjxEYPvClO6VPErimGud0UIEv6tNVG2eUpIJkgei2v4cVvFXA21MbO5T+0ZURyeWfZOe9g==}
+  '@verdaccio/config@9.0.0-next-9.47':
+    resolution: {integrity: sha512-7urghLL/RpqzqiObJbj5/BRIdGKHB8r3+ZyuuebWPAKfOO0xXxrIfz9mlEM1fMXi98otf0xNJ7VWEsi+f1wvbQ==}
     engines: {node: '>=24'}
 
-  '@verdaccio/core@9.0.0-next-9.46':
-    resolution: {integrity: sha512-v3g9CeARXxjbAh6Z7vjuDjpiEIiNyjezLPMu0x1APTUdItFFp6su34Vuvi1/v4UGtaDn0wwcqPG5VQvZK6kymQ==}
+  '@verdaccio/core@9.0.0-next-9.47':
+    resolution: {integrity: sha512-+o2xZ4miRP3iZ5feL3aTCEQpqc7BDsu/WL2C5YmcAg1WqyuGQiBI6JvBkttuKnjjkm6rEEs5/qjaK3yEH78T/A==}
     engines: {node: '>=24'}
 
   '@verdaccio/file-locking@14.0.0-next-9.4':
     resolution: {integrity: sha512-3WuWIYnUcPS1/CG4UvrAoiPjwcJ1P8aD73j/R+UU2W3mH9diHSx3LWJQyRd3Gg3n6RzL49xtps+OzEZofedn2A==}
     engines: {node: '>=24'}
 
-  '@verdaccio/hooks@9.0.0-next-9.46':
-    resolution: {integrity: sha512-335SjqtEsyBe+a5rCNxKUiSNQB6k0NEGBULDpXJlAA/H058xZk6GWJgthOYe3EF5WoE5NQWO0xeGdG22+MgpOA==}
+  '@verdaccio/hooks@9.0.0-next-9.47':
+    resolution: {integrity: sha512-m2izgzMIjxeqpQg+hhy4eYlzqOtz+PlnPoipeQh7EPT274yOLFRX2Fci0cgjMXrGdhvj6P9o/JmlZEznDc8blQ==}
     engines: {node: '>=24'}
 
-  '@verdaccio/loaders@9.0.0-next-9.46':
-    resolution: {integrity: sha512-M4xemHcfOQ3D7Pksomu58vBUSYlMkMOAGwLyAzFJgdGl0YR3Zs97X8ZHMGsWKRsodkps76xhG+dqde5r15u0Ng==}
+  '@verdaccio/loaders@9.0.0-next-9.47':
+    resolution: {integrity: sha512-E3BbFB2F/x0mvSgBfuUt9m0aQC97JeGHVeljCnnQBvX2d0NdiTv9FF2pwMxs6E9WH+WtdCT6WlcIIq4KQ46Vkg==}
     engines: {node: '>=24'}
 
-  '@verdaccio/local-storage@14.0.0-next-9.46':
-    resolution: {integrity: sha512-O08CDBRwkJM09sidqcu6q+B1fsRQ5jeqvvwBmgEjtxlJ9sw4WOUPV6DsZ+L0goIK0QNSumFcTVKysXEdUqKuCA==}
+  '@verdaccio/local-storage@14.0.0-next-9.47':
+    resolution: {integrity: sha512-+itAtUZ1EVU6BAMvn4xXbQiprmQh/CCyxzuS0er9SToBEmw+ujXf4+lZV9yqm2ffWNrr5ebBpP/r84g59nogDA==}
     engines: {node: '>=24'}
 
-  '@verdaccio/logger@9.0.0-next-9.46':
-    resolution: {integrity: sha512-rw2to2twS01x9JsRClF4DU6y0erNNUhH/6cGB5snQlWgwa3kJlYjWtf6hrtlTLeai2PZxEuKvFdXlBySSQkhgA==}
+  '@verdaccio/logger@9.0.0-next-9.47':
+    resolution: {integrity: sha512-zNCDaWD24kfUAnzBQaiH5CxU1YfNDpxo3BngKuQ6FH6SuK+ongAD4ugunwGiw4g4A3U1BZP/r4ywqgS+JXS5pw==}
     engines: {node: '>=24'}
 
-  '@verdaccio/middleware@9.0.0-next-9.46':
-    resolution: {integrity: sha512-Rf9hvZlyLGOwj0OWIu193DDx4KEqWwV5MQA+43arRGHVnytQjq4SGXvXU43r4yU16kfRtwt+xaaXoD5j7lT8dA==}
+  '@verdaccio/middleware@9.0.0-next-9.47':
+    resolution: {integrity: sha512-9AQazuex0Y+wDyDSEQ2aomQnJR6kFlJ22pvSqHm8DzIUYBnaQYlnwojQibvv2+LoSc7IZlJ87Bb7tvDMKh8B2w==}
     engines: {node: '>=24'}
 
-  '@verdaccio/node-api@9.0.0-next-9.46':
-    resolution: {integrity: sha512-8P2OvBd1cHNnAiTflFMOawE3aked06t8jeiSbF+mBaEhNhKHGpPV9ioyIR3w42pk8to8LNgFym8SGgDQ1CbHsg==}
+  '@verdaccio/node-api@9.0.0-next-9.47':
+    resolution: {integrity: sha512-DLUe1vuh6DXOIrDeo+6CGpnklJtyX2/jcqx5GhdRXAlGPX2ZYq48knGOWrCm3/ly5h0tZYhCSmVDnKZIfupceQ==}
     engines: {node: '>=24'}
 
-  '@verdaccio/package-filter@14.0.0-next-9.70':
-    resolution: {integrity: sha512-JsC8UunruoeRDnSln/E8lG44Eb8hd2hwNRn3xQiT9Q0vU0e6ZK2sYaxezmawixEDpNfEuMoplrHsHaq9JHmNYw==}
+  '@verdaccio/package-filter@14.0.0-next-9.71':
+    resolution: {integrity: sha512-uGb7KfcxNA9NYbhK446AtCLVV9I2tm7SYnpew0B7bkEDhYoOKV7arBTVz9cXXesHvaBB9U4mBk3SNNESCHkPJw==}
     engines: {node: '>=24'}
 
-  '@verdaccio/proxy@9.0.0-next-9.46':
-    resolution: {integrity: sha512-xKRbCBNVIjG8muoQ3G9k2kVfxSUUa30yBEWsPq3rTgLiZ99B4WQ8rRH6PgwQ90ku2HHh9+j4X1EuuNKjr0fFHQ==}
+  '@verdaccio/proxy@9.0.0-next-9.47':
+    resolution: {integrity: sha512-l+Qo9Tq2EzlGgCSm7Zx1FmjFV/YifH6JUtU8c2LfWQ0P29vOu0NLPGWEZdvs7eLMtgiR6oCPtYLaM8prKJmE+g==}
     engines: {node: '>=24'}
 
-  '@verdaccio/search@9.0.0-next-9.46':
-    resolution: {integrity: sha512-1Pd33NXxjWa/5X8RPMXQzC/JIyCD/5K8JUdm0vR4qUFtb/DBUaijDfMNLhclh9iO/XYF/wlqi3Mn6EmuKpaJrA==}
+  '@verdaccio/search@9.0.0-next-9.47':
+    resolution: {integrity: sha512-05yycoEIH5PNTTY2lzZfh1D9vNd2zbGYk7uaGK2v4l23IPrDwDKM/bDWOJ+ONsb7pc3uPvHfTqUp6i8ga1Qfcw==}
     engines: {node: '>=24'}
 
-  '@verdaccio/server@9.0.0-next-9.46':
-    resolution: {integrity: sha512-AALSuAjJr2PD84tKEQXOVjoDZZuIEr+mrXMRZR3KUkGo3mZhUe/bPLi1IXoUErTb7rgehKVluK13Yqk2aJrM9Q==}
+  '@verdaccio/server@9.0.0-next-9.47':
+    resolution: {integrity: sha512-Tyq1MUzc9W+T72fiusF+elL/gaNAuL7PiNwlCXlS9Qdrp+aBlqoQJphQPVXKCE1Gb4hyaPlxpsutGiZ8Bkul+A==}
     engines: {node: '>=24'}
 
-  '@verdaccio/signature@9.0.0-next-9.46':
-    resolution: {integrity: sha512-xTk7cJu0zM5ZszGVtRfznCJLtLpCh+oXcOACFwTi9CVj1u6tWbN83tE/CeTsxOKAZGYefg1fiPtXN+tL2aUW5w==}
+  '@verdaccio/signature@9.0.0-next-9.47':
+    resolution: {integrity: sha512-4I8S3VdFh71lxynAY76/8o1gnIeZo6S0iRvk/WJwZ74bX55Vb9bbFbF7qgFM86Sr2HNNUY7DG+US6XcEdwlOMA==}
     engines: {node: '>=24'}
 
-  '@verdaccio/store@9.0.0-next-9.46':
-    resolution: {integrity: sha512-Q/EOxKBOZFWLN8lK3j/AnYk5d2vHh2JCBTqN06vHpLKv2IwhAjMdRYsnxWj7rRvZvofLrR9z1CX1BwObEPTxFA==}
+  '@verdaccio/store@9.0.0-next-9.47':
+    resolution: {integrity: sha512-91QVMZ/AEUS8sWYL2VXIfdx+9AeWvp9KqDFtEZ4Hiy+LFrHMAuRBBjTJIn0geWL+rVFCutSAcWNjDsR9Wsp5yA==}
     engines: {node: '>=24'}
 
-  '@verdaccio/tarball@14.0.0-next-9.46':
-    resolution: {integrity: sha512-X/EA8b+hR/yy8o9tvGBoE0rsU4BxZt7xmA8UtahkxWpCPyia0EeABCwzH2px/fDzChp11sc89kqvYOJdVOBWzw==}
+  '@verdaccio/tarball@14.0.0-next-9.47':
+    resolution: {integrity: sha512-Lh9AKO4e6n4SbHRnz4WgEDdUugpJDBkm3r+2E/qN33883XkvRaB75bcxqxzIboGLcQngc7poOPfDMes2McfAVQ==}
     engines: {node: '>=24'}
 
-  '@verdaccio/ui-theme@9.0.0-next-9.46':
-    resolution: {integrity: sha512-hGKvreQeFjU7JhzrFI7pimhiSQcOnydEMSwNQO7YhFfceUIIpw1shaL7rykS/lqxoqOFO1CJN2gzsHA/6C61qw==}
+  '@verdaccio/ui-theme@9.0.0-next-9.47':
+    resolution: {integrity: sha512-8+r7eDhvIr07MoW8FoQ1aAxnAgpH5mwFOE78K7ffTvBTldUWZ1Z1xKbt6e/vyv/wRPwofmStodyohjaBancJJQ==}
 
-  '@verdaccio/url@14.0.0-next-9.46':
-    resolution: {integrity: sha512-DmVjC2Ih7QDs8o7xsH+PeFFqmWhkwTijKPd0/hsMu6cX66IT6EXe6S5FfJe1Bo1xDZhyjbwlHzufDizk+MQEkg==}
+  '@verdaccio/url@14.0.0-next-9.47':
+    resolution: {integrity: sha512-/v4pwXhcjs+rVtKWi/UA5aTmxnR9AV1zZpuPQLYJ2SXuB6IufbpC217yjtpg9Dia/KoTRVb0A4QPYzaBX4MjIQ==}
     engines: {node: '>=24'}
 
-  '@verdaccio/web@9.0.0-next-9.46':
-    resolution: {integrity: sha512-hYAcIVAA4T00oPgkfNmqX4qxq/07CmnSF88ID1G1h2eXPH4evoZSVlpn+WQOxCQz481sgvPC2ewnOqdfJ6qt9g==}
+  '@verdaccio/web@9.0.0-next-9.47':
+    resolution: {integrity: sha512-OpPdxqb2MVylxKJW+XzwcdFiUcCYFmXDCDcZjJb129pC0SLt3ow7a6D9jWtA7IeLSArJW4DDso18tJPqANZDZQ==}
     engines: {node: '>=24'}
 
   '@vitest/mocker@5.1.1':
@@ -1564,20 +1564,20 @@ packages:
     resolution: {integrity: sha512-BLrgEcRTwX2o6gGxGOCNyMvGSp35YofuYzw9h1IMTRmKqttAZZVU67bdb9Pr2vUHA8+j3i2tJfjO6C6+4myGTA==}
     engines: {node: 18 || 20 || >=22}
 
-  bare-buffer@3.7.3:
-    resolution: {integrity: sha512-77owW16RX6YgdOzddHtM0oGz8wsd0/F9k/0coz6TPmjUHnr/9FwWODVMNKwyYWM/a/ESdTum855nfQxnsKUygA==}
+  bare-buffer@3.7.4:
+    resolution: {integrity: sha512-J7JAMtFcCrE9/5BtnexA+iyxoZB23YYmY0UHxtAyYMt531pex700+phkJ0ofqczoJAzBYVo10ZivEkKgq/7dSQ==}
     engines: {bare: '>=1.20.0'}
 
-  bare-events@2.9.2:
-    resolution: {integrity: sha512-AIPKioV7/Y/8KfZ3AAhjPJxLLbY49S64Ym5DakZlUg75qQiTgUq9hEJoEwa4eUezPUlXRy/i5NpsKvo9jgKmoA==}
+  bare-events@2.10.2:
+    resolution: {integrity: sha512-0ztZmAVHMID0CDy0ubK19kSKm6SmCGkeQbefrl9EIKn/rU6RmbtSMRvxtGaq+1oWyRlZIsQPmLMpotluyOSazg==}
     peerDependencies:
       bare-abort-controller: '*'
     peerDependenciesMeta:
       bare-abort-controller:
         optional: true
 
-  bare-fs@4.8.7:
-    resolution: {integrity: sha512-bNBjq+x9Wezp3risJs7TaPH3jjVnyFmmSSxfpES8tp9xjvL4t6Bk9v2nC+xm5lfxJeDzChK7NBryK+JciM/pfQ==}
+  bare-fs@4.8.8:
+    resolution: {integrity: sha512-T98Fau5GoDAgsg4nansBou+tJrDEb5Ros1x4IxEcfnYQqTk+mLA6GAh+lxfCcNo3mtGxIQ8eWPD4K/Wr6dIqmg==}
     engines: {bare: '>=1.28.0'}
     peerDependencies:
       bare-buffer: '*'
@@ -1638,8 +1638,8 @@ packages:
   brace-expansion@2.1.7:
     resolution: {integrity: sha512-uZbew1NqdmPDTMJ8ah1y+b+9QEJrfkXFk3RcTQw3X0jW/xRUvFKsg1CfQdSYGdTbXZWExtU3J3ccxtnfw1Fi0g==}
 
-  brace-expansion@5.1.0:
-    resolution: {integrity: sha512-aa11Dv491GKnYqxaul3aRJ0szew7yMJMfZPnqD44NjGrZXoj62l41OEDDpdpC4eE2P88vBFfLuSyRhpG91NUvg==}
+  brace-expansion@5.1.2:
+    resolution: {integrity: sha512-ELhY3JEerIBbhgW+rh0/8glkZAaMqn1x3BAvp3yTULSEGozMK/5PT6WTdBgsdvJqwwmv7MAQNOydfYbvK1Vgfw==}
     engines: {node: 20 || >=22}
 
   braces@3.0.3:
@@ -2147,8 +2147,8 @@ packages:
   inherits@2.0.4:
     resolution: {integrity: sha512-k/vGaX4/Yla3WzyMCvTQOXYeIHvqOKtnqBduzTHpzpQZzAskKMhZ2K+EnBiSM9zGSoIFeMpXKxa4dYeZIQqewQ==}
 
-  ip-address@10.7.6:
-    resolution: {integrity: sha512-00LYkM6byILa9eQIx6qoaXCM40xTLd56AZ4vyaPW3YTyb49VZYPo5xsiAq4tuQ54GH4R7gVdYScJ1B7B77PuTg==}
+  ip-address@10.7.7:
+    resolution: {integrity: sha512-He15rAs4jip5AEAz7XM9L+S6Y8LBMIDj6YewbYuJfmDnOCKWb+3TLOGnHFBTAIW7wpm5ohtZ+Xyo5PEaG+O2vQ==}
     engines: {node: '>= 12'}
 
   ipaddr.js@1.9.1:
@@ -2788,11 +2788,6 @@ packages:
     resolution: {integrity: sha512-5LBh1Tls8c9xgGjw3QrMwETmTMVk0oFgvrFSvWx62llR2hcEInrKNZ2GZCCuuy2lvWrdl5jhbpeqc5hRYKFOcw==}
     engines: {node: '>=10'}
 
-  semver@7.8.5:
-    resolution: {integrity: sha512-Y7/KDsb8LjooZpwaqGyulO6DQlksgCncchHGk+sZIY4SBvUocMBEFH5Ur1fI4dV+Jvl0w6cjvucaIi40puRioA==}
-    engines: {node: '>=10'}
-    hasBin: true
-
   semver@7.8.6:
     resolution: {integrity: sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==}
     engines: {node: '>=10'}
@@ -3062,16 +3057,16 @@ packages:
     resolution: {integrity: sha512-BNGbWLfd0eUPabhkXUVm0j8uuvREyTh5ovRa/dyow/BqAbZJyC+5fU+IzQOzmAKzYqYRAISoRhdQr3eIZ/PXqg==}
     engines: {node: '>= 0.8'}
 
-  verdaccio-audit@14.0.0-next-9.46:
-    resolution: {integrity: sha512-f/Gyow9R9dZpYuZU1EEDXIxeh+DNVnrJJ/MwrhAHI77xRRteHy8c6GPfbxlismwtwA3rDMFS/oDDzNNXsTaPHw==}
+  verdaccio-audit@14.0.0-next-9.47:
+    resolution: {integrity: sha512-of4oE4OBK2BPcvvLfy9rZxCXKT7VKbMR93Sh/8yv0vzGsv1MdRI7qkjnKOMJTXyD4K3gWH/mDPfivNCEShUOvA==}
     engines: {node: '>=24'}
 
-  verdaccio-htpasswd@14.0.0-next-9.46:
-    resolution: {integrity: sha512-nzCe5mK57RT59ZXaBuxsu6kZxlq4rE7ybqKcHiDjTVQssm/XBhNGwnoSSEu1Fm4OJCMm7vj1YiDrzCnfPZrO1w==}
+  verdaccio-htpasswd@14.0.0-next-9.47:
+    resolution: {integrity: sha512-pA8zsFlDyAhLqFRynf73o7pfgwkXtrBnDcbDozK7xdcCwdo3rVgywyTRDlTlamwLzPjVHM/w030WMfV4ARVROQ==}
     engines: {node: '>=24'}
 
-  verdaccio@7.1.2:
-    resolution: {integrity: sha512-aV4K9QQ3vaMbW1oYx7FYC8eVbGGsSmMzB4pe/wnN/5xN6SfKEWSpO38+p0ImcUQ228ukp90eXF0PAAJoO7XoPQ==}
+  verdaccio@7.1.3:
+    resolution: {integrity: sha512-wrOKjhAQHuwtNQSIVcVDsS3qdX5OXH+96zNCSNa/sxTO4MxVDI+oAijDejseyf5gIm/EOFAfamRD0MOy90lNGQ==}
     engines: {node: '>=24'}
     hasBin: true
 
@@ -3875,15 +3870,15 @@ snapshots:
 
   '@types/semver@7.8.0': {}
 
-  '@verdaccio/api@9.0.0-next-9.46(bare-buffer@3.7.3)(supports-color@7.2.0)':
+  '@verdaccio/api@9.0.0-next-9.47(bare-buffer@3.7.4)(supports-color@7.2.0)':
     dependencies:
-      '@verdaccio/auth': 9.0.0-next-9.46(supports-color@7.2.0)
-      '@verdaccio/config': 9.0.0-next-9.46(supports-color@7.2.0)
-      '@verdaccio/core': 9.0.0-next-9.46
-      '@verdaccio/hooks': 9.0.0-next-9.46(supports-color@7.2.0)
-      '@verdaccio/logger': 9.0.0-next-9.46(supports-color@7.2.0)
-      '@verdaccio/middleware': 9.0.0-next-9.46(supports-color@7.2.0)
-      '@verdaccio/store': 9.0.0-next-9.46(bare-buffer@3.7.3)(supports-color@7.2.0)
+      '@verdaccio/auth': 9.0.0-next-9.47(supports-color@7.2.0)
+      '@verdaccio/config': 9.0.0-next-9.47(supports-color@7.2.0)
+      '@verdaccio/core': 9.0.0-next-9.47
+      '@verdaccio/hooks': 9.0.0-next-9.47(supports-color@7.2.0)
+      '@verdaccio/logger': 9.0.0-next-9.47(supports-color@7.2.0)
+      '@verdaccio/middleware': 9.0.0-next-9.47(supports-color@7.2.0)
+      '@verdaccio/store': 9.0.0-next-9.47(bare-buffer@3.7.4)(supports-color@7.2.0)
       debug: 4.4.3(supports-color@7.2.0)
       express: 5.3.0(supports-color@7.2.0)
       lodash-es: 4.18.1
@@ -3893,26 +3888,26 @@ snapshots:
       - react-native-b4a
       - supports-color
 
-  '@verdaccio/auth@9.0.0-next-9.46(supports-color@7.2.0)':
+  '@verdaccio/auth@9.0.0-next-9.47(supports-color@7.2.0)':
     dependencies:
-      '@verdaccio/config': 9.0.0-next-9.46(supports-color@7.2.0)
-      '@verdaccio/core': 9.0.0-next-9.46
-      '@verdaccio/loaders': 9.0.0-next-9.46(supports-color@7.2.0)
-      '@verdaccio/signature': 9.0.0-next-9.46(supports-color@7.2.0)
+      '@verdaccio/config': 9.0.0-next-9.47(supports-color@7.2.0)
+      '@verdaccio/core': 9.0.0-next-9.47
+      '@verdaccio/loaders': 9.0.0-next-9.47(supports-color@7.2.0)
+      '@verdaccio/signature': 9.0.0-next-9.47(supports-color@7.2.0)
       debug: 4.4.3(supports-color@7.2.0)
       lodash-es: 4.18.1
       otpauth: 9.5.1
-      verdaccio-htpasswd: 14.0.0-next-9.46(supports-color@7.2.0)
+      verdaccio-htpasswd: 14.0.0-next-9.47(supports-color@7.2.0)
     transitivePeerDependencies:
       - supports-color
 
-  '@verdaccio/cli@9.0.0-next-9.46(bare-buffer@3.7.3)(supports-color@7.2.0)(typanion@3.14.0)':
+  '@verdaccio/cli@9.0.0-next-9.47(bare-buffer@3.7.4)(supports-color@7.2.0)(typanion@3.14.0)':
     dependencies:
-      '@verdaccio/config': 9.0.0-next-9.46(supports-color@7.2.0)
-      '@verdaccio/core': 9.0.0-next-9.46
-      '@verdaccio/logger': 9.0.0-next-9.46(supports-color@7.2.0)
-      '@verdaccio/node-api': 9.0.0-next-9.46(supports-color@7.2.0)
-      '@verdaccio/server': 9.0.0-next-9.46(bare-buffer@3.7.3)(supports-color@7.2.0)
+      '@verdaccio/config': 9.0.0-next-9.47(supports-color@7.2.0)
+      '@verdaccio/core': 9.0.0-next-9.47
+      '@verdaccio/logger': 9.0.0-next-9.47(supports-color@7.2.0)
+      '@verdaccio/node-api': 9.0.0-next-9.47(supports-color@7.2.0)
+      '@verdaccio/server': 9.0.0-next-9.47(bare-buffer@3.7.4)(supports-color@7.2.0)
       chalk: 6.0.1
       clipanion: 4.0.0-rc.4(typanion@3.14.0)
       semver: 7.8.6
@@ -3923,16 +3918,16 @@ snapshots:
       - supports-color
       - typanion
 
-  '@verdaccio/config@9.0.0-next-9.46(supports-color@7.2.0)':
+  '@verdaccio/config@9.0.0-next-9.47(supports-color@7.2.0)':
     dependencies:
-      '@verdaccio/core': 9.0.0-next-9.46
+      '@verdaccio/core': 9.0.0-next-9.47
       debug: 4.4.3(supports-color@7.2.0)
       js-yaml: 5.5.0
       lodash-es: 4.18.1
     transitivePeerDependencies:
       - supports-color
 
-  '@verdaccio/core@9.0.0-next-9.46':
+  '@verdaccio/core@9.0.0-next-9.47':
     dependencies:
       ajv: 8.20.0
       http-errors: 2.0.1
@@ -3946,27 +3941,27 @@ snapshots:
     dependencies:
       lockfile: 1.0.4
 
-  '@verdaccio/hooks@9.0.0-next-9.46(supports-color@7.2.0)':
+  '@verdaccio/hooks@9.0.0-next-9.47(supports-color@7.2.0)':
     dependencies:
-      '@verdaccio/core': 9.0.0-next-9.46
-      '@verdaccio/logger': 9.0.0-next-9.46(supports-color@7.2.0)
+      '@verdaccio/core': 9.0.0-next-9.47
+      '@verdaccio/logger': 9.0.0-next-9.47(supports-color@7.2.0)
       debug: 4.4.3(supports-color@7.2.0)
       got: 16.1.0
       handlebars: 4.7.10
     transitivePeerDependencies:
       - supports-color
 
-  '@verdaccio/loaders@9.0.0-next-9.46(supports-color@7.2.0)':
+  '@verdaccio/loaders@9.0.0-next-9.47(supports-color@7.2.0)':
     dependencies:
-      '@verdaccio/core': 9.0.0-next-9.46
+      '@verdaccio/core': 9.0.0-next-9.47
       debug: 4.4.3(supports-color@7.2.0)
       lodash-es: 4.18.1
     transitivePeerDependencies:
       - supports-color
 
-  '@verdaccio/local-storage@14.0.0-next-9.46(supports-color@7.2.0)':
+  '@verdaccio/local-storage@14.0.0-next-9.47(supports-color@7.2.0)':
     dependencies:
-      '@verdaccio/core': 9.0.0-next-9.46
+      '@verdaccio/core': 9.0.0-next-9.47
       '@verdaccio/file-locking': 14.0.0-next-9.4
       debug: 4.4.3(supports-color@7.2.0)
       globby: 11.1.0
@@ -3976,9 +3971,9 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@verdaccio/logger@9.0.0-next-9.46(supports-color@7.2.0)':
+  '@verdaccio/logger@9.0.0-next-9.47(supports-color@7.2.0)':
     dependencies:
-      '@verdaccio/core': 9.0.0-next-9.46
+      '@verdaccio/core': 9.0.0-next-9.47
       colorette: 2.0.20
       dayjs: 1.11.23
       debug: 4.4.3(supports-color@7.2.0)
@@ -3989,11 +3984,11 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@verdaccio/middleware@9.0.0-next-9.46(supports-color@7.2.0)':
+  '@verdaccio/middleware@9.0.0-next-9.47(supports-color@7.2.0)':
     dependencies:
-      '@verdaccio/config': 9.0.0-next-9.46(supports-color@7.2.0)
-      '@verdaccio/core': 9.0.0-next-9.46
-      '@verdaccio/url': 14.0.0-next-9.46(supports-color@7.2.0)
+      '@verdaccio/config': 9.0.0-next-9.47(supports-color@7.2.0)
+      '@verdaccio/core': 9.0.0-next-9.47
+      '@verdaccio/url': 14.0.0-next-9.47(supports-color@7.2.0)
       debug: 4.4.3(supports-color@7.2.0)
       express: 5.3.0(supports-color@7.2.0)
       express-rate-limit: 8.7.1(express@5.3.0(supports-color@7.2.0))(supports-color@7.2.0)
@@ -4002,28 +3997,28 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@verdaccio/node-api@9.0.0-next-9.46(supports-color@7.2.0)':
+  '@verdaccio/node-api@9.0.0-next-9.47(supports-color@7.2.0)':
     dependencies:
-      '@verdaccio/config': 9.0.0-next-9.46(supports-color@7.2.0)
-      '@verdaccio/logger': 9.0.0-next-9.46(supports-color@7.2.0)
+      '@verdaccio/config': 9.0.0-next-9.47(supports-color@7.2.0)
+      '@verdaccio/logger': 9.0.0-next-9.47(supports-color@7.2.0)
       debug: 4.4.3(supports-color@7.2.0)
       lodash-es: 4.18.1
     transitivePeerDependencies:
       - supports-color
 
-  '@verdaccio/package-filter@14.0.0-next-9.70(supports-color@7.2.0)':
+  '@verdaccio/package-filter@14.0.0-next-9.71(supports-color@7.2.0)':
     dependencies:
-      '@verdaccio/core': 9.0.0-next-9.46
+      '@verdaccio/core': 9.0.0-next-9.47
       debug: 4.4.3(supports-color@7.2.0)
       minimatch: 11.0.3
       semver: 7.8.6
     transitivePeerDependencies:
       - supports-color
 
-  '@verdaccio/proxy@9.0.0-next-9.46(supports-color@7.2.0)':
+  '@verdaccio/proxy@9.0.0-next-9.47(supports-color@7.2.0)':
     dependencies:
-      '@verdaccio/config': 9.0.0-next-9.46(supports-color@7.2.0)
-      '@verdaccio/core': 9.0.0-next-9.46
+      '@verdaccio/config': 9.0.0-next-9.47(supports-color@7.2.0)
+      '@verdaccio/core': 9.0.0-next-9.47
       JSONStream: 1.3.5
       debug: 4.4.3(supports-color@7.2.0)
       got: 16.1.0
@@ -4032,60 +4027,60 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@verdaccio/search@9.0.0-next-9.46(supports-color@7.2.0)':
+  '@verdaccio/search@9.0.0-next-9.47(supports-color@7.2.0)':
     dependencies:
-      '@verdaccio/config': 9.0.0-next-9.46(supports-color@7.2.0)
-      '@verdaccio/core': 9.0.0-next-9.46
-      '@verdaccio/logger': 9.0.0-next-9.46(supports-color@7.2.0)
-      '@verdaccio/proxy': 9.0.0-next-9.46(supports-color@7.2.0)
+      '@verdaccio/config': 9.0.0-next-9.47(supports-color@7.2.0)
+      '@verdaccio/core': 9.0.0-next-9.47
+      '@verdaccio/logger': 9.0.0-next-9.47(supports-color@7.2.0)
+      '@verdaccio/proxy': 9.0.0-next-9.47(supports-color@7.2.0)
       debug: 4.4.3(supports-color@7.2.0)
       lodash-es: 4.18.1
     transitivePeerDependencies:
       - supports-color
 
-  '@verdaccio/server@9.0.0-next-9.46(bare-buffer@3.7.3)(supports-color@7.2.0)':
+  '@verdaccio/server@9.0.0-next-9.47(bare-buffer@3.7.4)(supports-color@7.2.0)':
     dependencies:
-      '@verdaccio/api': 9.0.0-next-9.46(bare-buffer@3.7.3)(supports-color@7.2.0)
-      '@verdaccio/auth': 9.0.0-next-9.46(supports-color@7.2.0)
-      '@verdaccio/config': 9.0.0-next-9.46(supports-color@7.2.0)
-      '@verdaccio/core': 9.0.0-next-9.46
-      '@verdaccio/loaders': 9.0.0-next-9.46(supports-color@7.2.0)
-      '@verdaccio/logger': 9.0.0-next-9.46(supports-color@7.2.0)
-      '@verdaccio/middleware': 9.0.0-next-9.46(supports-color@7.2.0)
-      '@verdaccio/store': 9.0.0-next-9.46(bare-buffer@3.7.3)(supports-color@7.2.0)
-      '@verdaccio/web': 9.0.0-next-9.46(bare-buffer@3.7.3)(supports-color@7.2.0)
+      '@verdaccio/api': 9.0.0-next-9.47(bare-buffer@3.7.4)(supports-color@7.2.0)
+      '@verdaccio/auth': 9.0.0-next-9.47(supports-color@7.2.0)
+      '@verdaccio/config': 9.0.0-next-9.47(supports-color@7.2.0)
+      '@verdaccio/core': 9.0.0-next-9.47
+      '@verdaccio/loaders': 9.0.0-next-9.47(supports-color@7.2.0)
+      '@verdaccio/logger': 9.0.0-next-9.47(supports-color@7.2.0)
+      '@verdaccio/middleware': 9.0.0-next-9.47(supports-color@7.2.0)
+      '@verdaccio/store': 9.0.0-next-9.47(bare-buffer@3.7.4)(supports-color@7.2.0)
+      '@verdaccio/web': 9.0.0-next-9.47(bare-buffer@3.7.4)(supports-color@7.2.0)
       compression: 1.8.2(supports-color@7.2.0)
       cors: 2.8.6
       debug: 4.4.3(supports-color@7.2.0)
       express: 5.3.0(supports-color@7.2.0)
       lodash-es: 4.18.1
-      verdaccio-audit: 14.0.0-next-9.46(supports-color@7.2.0)
+      verdaccio-audit: 14.0.0-next-9.47(supports-color@7.2.0)
     transitivePeerDependencies:
       - bare-abort-controller
       - bare-buffer
       - react-native-b4a
       - supports-color
 
-  '@verdaccio/signature@9.0.0-next-9.46(supports-color@7.2.0)':
+  '@verdaccio/signature@9.0.0-next-9.47(supports-color@7.2.0)':
     dependencies:
-      '@verdaccio/config': 9.0.0-next-9.46(supports-color@7.2.0)
-      '@verdaccio/core': 9.0.0-next-9.46
+      '@verdaccio/config': 9.0.0-next-9.47(supports-color@7.2.0)
+      '@verdaccio/core': 9.0.0-next-9.47
       debug: 4.4.3(supports-color@7.2.0)
       jsonwebtoken: 9.0.3
     transitivePeerDependencies:
       - supports-color
 
-  '@verdaccio/store@9.0.0-next-9.46(bare-buffer@3.7.3)(supports-color@7.2.0)':
+  '@verdaccio/store@9.0.0-next-9.47(bare-buffer@3.7.4)(supports-color@7.2.0)':
     dependencies:
-      '@verdaccio/config': 9.0.0-next-9.46(supports-color@7.2.0)
-      '@verdaccio/core': 9.0.0-next-9.46
-      '@verdaccio/loaders': 9.0.0-next-9.46(supports-color@7.2.0)
-      '@verdaccio/local-storage': 14.0.0-next-9.46(supports-color@7.2.0)
-      '@verdaccio/logger': 9.0.0-next-9.46(supports-color@7.2.0)
-      '@verdaccio/proxy': 9.0.0-next-9.46(supports-color@7.2.0)
-      '@verdaccio/search': 9.0.0-next-9.46(supports-color@7.2.0)
-      '@verdaccio/tarball': 14.0.0-next-9.46(bare-buffer@3.7.3)(supports-color@7.2.0)
-      '@verdaccio/url': 14.0.0-next-9.46(supports-color@7.2.0)
+      '@verdaccio/config': 9.0.0-next-9.47(supports-color@7.2.0)
+      '@verdaccio/core': 9.0.0-next-9.47
+      '@verdaccio/loaders': 9.0.0-next-9.47(supports-color@7.2.0)
+      '@verdaccio/local-storage': 14.0.0-next-9.47(supports-color@7.2.0)
+      '@verdaccio/logger': 9.0.0-next-9.47(supports-color@7.2.0)
+      '@verdaccio/proxy': 9.0.0-next-9.47(supports-color@7.2.0)
+      '@verdaccio/search': 9.0.0-next-9.47(supports-color@7.2.0)
+      '@verdaccio/tarball': 14.0.0-next-9.47(bare-buffer@3.7.4)(supports-color@7.2.0)
+      '@verdaccio/url': 14.0.0-next-9.47(supports-color@7.2.0)
       debug: 4.4.3(supports-color@7.2.0)
       lodash-es: 4.18.1
       lru-cache: 11.5.0
@@ -4096,44 +4091,44 @@ snapshots:
       - react-native-b4a
       - supports-color
 
-  '@verdaccio/tarball@14.0.0-next-9.46(bare-buffer@3.7.3)(supports-color@7.2.0)':
+  '@verdaccio/tarball@14.0.0-next-9.47(bare-buffer@3.7.4)(supports-color@7.2.0)':
     dependencies:
-      '@verdaccio/core': 9.0.0-next-9.46
-      '@verdaccio/url': 14.0.0-next-9.46(supports-color@7.2.0)
+      '@verdaccio/core': 9.0.0-next-9.47
+      '@verdaccio/url': 14.0.0-next-9.47(supports-color@7.2.0)
       debug: 4.4.3(supports-color@7.2.0)
       gunzip-maybe: 1.4.2
-      tar-stream: 3.2.2(bare-buffer@3.7.3)
+      tar-stream: 3.2.2(bare-buffer@3.7.4)
     transitivePeerDependencies:
       - bare-abort-controller
       - bare-buffer
       - react-native-b4a
       - supports-color
 
-  '@verdaccio/ui-theme@9.0.0-next-9.46(supports-color@7.2.0)':
+  '@verdaccio/ui-theme@9.0.0-next-9.47(supports-color@7.2.0)':
     dependencies:
       debug: 4.4.3(supports-color@7.2.0)
     transitivePeerDependencies:
       - supports-color
 
-  '@verdaccio/url@14.0.0-next-9.46(supports-color@7.2.0)':
+  '@verdaccio/url@14.0.0-next-9.47(supports-color@7.2.0)':
     dependencies:
-      '@verdaccio/core': 9.0.0-next-9.46
+      '@verdaccio/core': 9.0.0-next-9.47
       debug: 4.4.3(supports-color@7.2.0)
       validator: 13.15.35
     transitivePeerDependencies:
       - supports-color
 
-  '@verdaccio/web@9.0.0-next-9.46(bare-buffer@3.7.3)(supports-color@7.2.0)':
+  '@verdaccio/web@9.0.0-next-9.47(bare-buffer@3.7.4)(supports-color@7.2.0)':
     dependencies:
-      '@verdaccio/auth': 9.0.0-next-9.46(supports-color@7.2.0)
-      '@verdaccio/config': 9.0.0-next-9.46(supports-color@7.2.0)
-      '@verdaccio/core': 9.0.0-next-9.46
-      '@verdaccio/loaders': 9.0.0-next-9.46(supports-color@7.2.0)
-      '@verdaccio/logger': 9.0.0-next-9.46(supports-color@7.2.0)
-      '@verdaccio/middleware': 9.0.0-next-9.46(supports-color@7.2.0)
-      '@verdaccio/store': 9.0.0-next-9.46(bare-buffer@3.7.3)(supports-color@7.2.0)
-      '@verdaccio/tarball': 14.0.0-next-9.46(bare-buffer@3.7.3)(supports-color@7.2.0)
-      '@verdaccio/ui-theme': 9.0.0-next-9.46(supports-color@7.2.0)
+      '@verdaccio/auth': 9.0.0-next-9.47(supports-color@7.2.0)
+      '@verdaccio/config': 9.0.0-next-9.47(supports-color@7.2.0)
+      '@verdaccio/core': 9.0.0-next-9.47
+      '@verdaccio/loaders': 9.0.0-next-9.47(supports-color@7.2.0)
+      '@verdaccio/logger': 9.0.0-next-9.47(supports-color@7.2.0)
+      '@verdaccio/middleware': 9.0.0-next-9.47(supports-color@7.2.0)
+      '@verdaccio/store': 9.0.0-next-9.47(bare-buffer@3.7.4)(supports-color@7.2.0)
+      '@verdaccio/tarball': 14.0.0-next-9.47(bare-buffer@3.7.4)(supports-color@7.2.0)
+      '@verdaccio/ui-theme': 9.0.0-next-9.47(supports-color@7.2.0)
       debug: 4.4.3(supports-color@7.2.0)
       express: 5.3.0(supports-color@7.2.0)
       lodash-es: 4.18.1
@@ -4252,39 +4247,38 @@ snapshots:
 
   balanced-match@4.0.4: {}
 
-  bare-buffer@3.7.3: {}
+  bare-buffer@3.7.4: {}
 
-  bare-events@2.9.2: {}
+  bare-events@2.10.2: {}
 
-  bare-fs@4.8.7(bare-buffer@3.7.3):
+  bare-fs@4.8.8(bare-buffer@3.7.4):
     dependencies:
-      bare-events: 2.9.2
+      bare-events: 2.10.2
       bare-path: 3.1.3
-      bare-stream: 2.13.4(bare-buffer@3.7.3)(bare-events@2.9.2)
+      bare-stream: 2.13.4(bare-buffer@3.7.4)(bare-events@2.10.2)
       bare-url: 2.5.8
-      fast-fifo: 1.3.2
     optionalDependencies:
-      bare-buffer: 3.7.3
+      bare-buffer: 3.7.4
     transitivePeerDependencies:
       - bare-abort-controller
       - react-native-b4a
 
   bare-path@3.1.3: {}
 
-  bare-stream@2.13.4(bare-buffer@3.7.3)(bare-events@2.9.2):
+  bare-stream@2.13.4(bare-buffer@3.7.4)(bare-events@2.10.2):
     dependencies:
       b4a: 1.9.0
       streamx: 2.28.1
       teex: 1.0.1
     optionalDependencies:
-      bare-buffer: 3.7.3
-      bare-events: 2.9.2
+      bare-buffer: 3.7.4
+      bare-events: 2.10.2
     transitivePeerDependencies:
       - react-native-b4a
 
   bare-url@2.5.8:
     dependencies:
-      bare-buffer: 3.7.3
+      bare-buffer: 3.7.4
       bare-path: 3.1.3
 
   base64-js@1.5.1: {}
@@ -4331,7 +4325,7 @@ snapshots:
     dependencies:
       balanced-match: 1.0.2
 
-  brace-expansion@5.1.0:
+  brace-expansion@5.1.2:
     dependencies:
       balanced-match: 4.0.4
 
@@ -4596,7 +4590,7 @@ snapshots:
 
   events-universal@1.0.1:
     dependencies:
-      bare-events: 2.9.2
+      bare-events: 2.10.2
     transitivePeerDependencies:
       - bare-abort-controller
 
@@ -4618,7 +4612,7 @@ snapshots:
     dependencies:
       debug: 4.4.3(supports-color@7.2.0)
       express: 5.3.0(supports-color@7.2.0)
-      ip-address: 10.7.6
+      ip-address: 10.7.7
     transitivePeerDependencies:
       - supports-color
 
@@ -4921,7 +4915,7 @@ snapshots:
 
   inherits@2.0.4: {}
 
-  ip-address@10.7.6: {}
+  ip-address@10.7.7: {}
 
   ipaddr.js@1.9.1: {}
 
@@ -5195,7 +5189,7 @@ snapshots:
   minimatch@11.0.3:
     dependencies:
       '@isaacs/nonrecursive-glob-match': 1.1.0
-      brace-expansion: 5.1.0
+      brace-expansion: 5.1.2
 
   minimatch@3.1.5:
     dependencies:
@@ -5531,8 +5525,6 @@ snapshots:
     dependencies:
       xmlchars: 2.2.0
 
-  semver@7.8.5: {}
-
   semver@7.8.6: {}
 
   send@1.2.1(supports-color@7.2.0):
@@ -5664,10 +5656,10 @@ snapshots:
       inherits: 2.0.4
       readable-stream: 3.6.2
 
-  tar-stream@3.2.2(bare-buffer@3.7.3):
+  tar-stream@3.2.2(bare-buffer@3.7.4):
     dependencies:
       b4a: 1.9.0
-      bare-fs: 4.8.7(bare-buffer@3.7.3)
+      bare-fs: 4.8.8(bare-buffer@3.7.4)
       fast-fifo: 1.3.2
       streamx: 2.28.1
     transitivePeerDependencies:
@@ -5853,19 +5845,19 @@ snapshots:
 
   vary@1.1.2: {}
 
-  verdaccio-audit@14.0.0-next-9.46(supports-color@7.2.0):
+  verdaccio-audit@14.0.0-next-9.47(supports-color@7.2.0):
     dependencies:
-      '@verdaccio/config': 9.0.0-next-9.46(supports-color@7.2.0)
-      '@verdaccio/core': 9.0.0-next-9.46
+      '@verdaccio/config': 9.0.0-next-9.47(supports-color@7.2.0)
+      '@verdaccio/core': 9.0.0-next-9.47
       express: 5.3.0(supports-color@7.2.0)
       got: 16.1.0
       hpagent: 1.2.0
     transitivePeerDependencies:
       - supports-color
 
-  verdaccio-htpasswd@14.0.0-next-9.46(supports-color@7.2.0):
+  verdaccio-htpasswd@14.0.0-next-9.47(supports-color@7.2.0):
     dependencies:
-      '@verdaccio/core': 9.0.0-next-9.46
+      '@verdaccio/core': 9.0.0-next-9.47
       '@verdaccio/file-locking': 14.0.0-next-9.4
       apache-md5: 1.1.8
       bcryptjs: 3.0.3
@@ -5875,28 +5867,28 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  verdaccio@7.1.2(bare-buffer@3.7.3)(supports-color@7.2.0)(typanion@3.14.0):
+  verdaccio@7.1.3(bare-buffer@3.7.4)(supports-color@7.2.0)(typanion@3.14.0):
     dependencies:
-      '@verdaccio/auth': 9.0.0-next-9.46(supports-color@7.2.0)
-      '@verdaccio/cli': 9.0.0-next-9.46(bare-buffer@3.7.3)(supports-color@7.2.0)(typanion@3.14.0)
-      '@verdaccio/config': 9.0.0-next-9.46(supports-color@7.2.0)
-      '@verdaccio/core': 9.0.0-next-9.46
-      '@verdaccio/loaders': 9.0.0-next-9.46(supports-color@7.2.0)
-      '@verdaccio/local-storage': 14.0.0-next-9.46(supports-color@7.2.0)
-      '@verdaccio/logger': 9.0.0-next-9.46(supports-color@7.2.0)
-      '@verdaccio/middleware': 9.0.0-next-9.46(supports-color@7.2.0)
-      '@verdaccio/node-api': 9.0.0-next-9.46(supports-color@7.2.0)
-      '@verdaccio/package-filter': 14.0.0-next-9.70(supports-color@7.2.0)
-      '@verdaccio/proxy': 9.0.0-next-9.46(supports-color@7.2.0)
-      '@verdaccio/server': 9.0.0-next-9.46(bare-buffer@3.7.3)(supports-color@7.2.0)
-      '@verdaccio/store': 9.0.0-next-9.46(bare-buffer@3.7.3)(supports-color@7.2.0)
-      '@verdaccio/ui-theme': 9.0.0-next-9.46(supports-color@7.2.0)
+      '@verdaccio/auth': 9.0.0-next-9.47(supports-color@7.2.0)
+      '@verdaccio/cli': 9.0.0-next-9.47(bare-buffer@3.7.4)(supports-color@7.2.0)(typanion@3.14.0)
+      '@verdaccio/config': 9.0.0-next-9.47(supports-color@7.2.0)
+      '@verdaccio/core': 9.0.0-next-9.47
+      '@verdaccio/loaders': 9.0.0-next-9.47(supports-color@7.2.0)
+      '@verdaccio/local-storage': 14.0.0-next-9.47(supports-color@7.2.0)
+      '@verdaccio/logger': 9.0.0-next-9.47(supports-color@7.2.0)
+      '@verdaccio/middleware': 9.0.0-next-9.47(supports-color@7.2.0)
+      '@verdaccio/node-api': 9.0.0-next-9.47(supports-color@7.2.0)
+      '@verdaccio/package-filter': 14.0.0-next-9.71(supports-color@7.2.0)
+      '@verdaccio/proxy': 9.0.0-next-9.47(supports-color@7.2.0)
+      '@verdaccio/server': 9.0.0-next-9.47(bare-buffer@3.7.4)(supports-color@7.2.0)
+      '@verdaccio/store': 9.0.0-next-9.47(bare-buffer@3.7.4)(supports-color@7.2.0)
+      '@verdaccio/ui-theme': 9.0.0-next-9.47(supports-color@7.2.0)
       debug: 4.4.3(supports-color@7.2.0)
       express: 5.3.0(supports-color@7.2.0)
       lodash-es: 4.18.1
-      semver: 7.8.5
-      verdaccio-audit: 14.0.0-next-9.46(supports-color@7.2.0)
-      verdaccio-htpasswd: 14.0.0-next-9.46(supports-color@7.2.0)
+      semver: 7.8.6
+      verdaccio-audit: 14.0.0-next-9.47(supports-color@7.2.0)
+      verdaccio-htpasswd: 14.0.0-next-9.47(supports-color@7.2.0)
     transitivePeerDependencies:
       - bare-abort-controller
       - bare-buffer
