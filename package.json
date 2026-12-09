@@ -25,7 +25,7 @@
     "@changesets/get-release-plan": "5.0.3",
     "@types/node": "26.6.11",
     "@types/semver": "7.8.0",
-    "@biomejs/biome": "2.6.9",
+    "@biomejs/biome": "2.6.10",
     "@lhncbc/ucum-lhc": "8.0.1",
     "@open-twin/aggregate": "workspace:*",
     "@open-twin/fhir-r4": "workspace:*",
