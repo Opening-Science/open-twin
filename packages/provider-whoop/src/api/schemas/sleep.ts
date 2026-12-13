@@ -23,11 +23,15 @@ const SleepScoreSchema = z.object({
   stage_summary: SleepStageSummarySchema.optional()
 });
 
+// WHOOP documents the offset as an ISO 8601 time zone, e.g. "-05:00".
+const TimezoneOffsetSchema = z.string().regex(/^[+-](0\d|1[0-4]):[0-5]\d$/);
+
 export const WhoopSleepSchema = z.object({
   id: z.string().optional(),
   cycle_id: z.number().optional(),
   start: z.string().optional(),
   end: z.string().optional(),
+  timezone_offset: TimezoneOffsetSchema.optional(),
   nap: z.boolean().optional(),
   score_state: z.string().optional(),
   score: SleepScoreSchema.optional()
