@@ -16,7 +16,11 @@ const CycleScoreSchema = z.object({
 export const WhoopCycleSchema = z.object({
   id: z.coerce.string().optional(),
   start: z.string().optional(),
-  end: z.string().optional(),
+  // WHOOP sends end: null for the cycle still in progress; treat it as absent.
+  end: z
+    .string()
+    .nullish()
+    .transform((end) => end ?? undefined),
   score_state: z.string().optional(),
   score: CycleScoreSchema.optional()
 });

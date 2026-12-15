@@ -19,6 +19,9 @@ under [Releases](Contributing.md#releases).
 
 - `@open-twin/provider-oura` re-exports the `OuraRingAppConfig` interface as a
   type, so the package loads from source under Bun and `isolatedModules` (#271).
+- `@open-twin/provider-whoop` accepts `end: null` on the cycle still in
+  progress. Before, one open cycle failed the whole `/cycle` page, so every
+  sync window that reached today failed.
 
 ### Added
 
