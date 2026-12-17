@@ -51,8 +51,9 @@ export interface ConfigurationProblem {
     | 'empty-priority'
     | 'invalid-source'
     | 'duplicate-source'
-    | 'unsupported-source';
-  /** JSON Pointer to the invalid field. */
+    | 'unsupported-source'
+    | 'invalid-catalogue';
+  /** JSON Pointer to the invalid field; empty for a catalogue snapshot problem. */
   path: string;
   /** Describes the rule, never the supplied value. */
   message: string;
@@ -271,6 +272,33 @@ function declarationSignatures(declarations: MeasurementDeclaration[]): string {
   );
 }
 
+function isCatalogueSnapshot(value: unknown): value is MeasurementCatalogue {
+  if (!isRecord(value) || !Array.isArray(value.entries)) return false;
+  return value.entries.every(
+    (entry: unknown) =>
+      isRecord(entry) &&
+      typeof entry.key === 'string' &&
+      typeof entry.shared === 'boolean' &&
+      isRecord(entry.definition) &&
+      isRecord(entry.definition.context) &&
+      Array.isArray(entry.sources) &&
+      entry.sources.every(
+        (source: unknown) =>
+          isRecord(source) &&
+          typeof source.connector === 'string' &&
+          Array.isArray(source.declarations) &&
+          source.declarations.every(
+            (declaration: unknown) =>
+              isRecord(declaration) &&
+              isRecord(declaration.coding) &&
+              isRecord(declaration.context) &&
+              isRecord(declaration.location) &&
+              (declaration.location.kind !== 'component' || isRecord(declaration.location.parent))
+          )
+      )
+  );
+}
+
 function sourceRemovalChange(
   key: string,
   connector: string,
@@ -288,12 +316,25 @@ function sourceRemovalChange(
  * Explicit, offline update preview. Both catalogues must be complete snapshots
  * produced by createMeasurementCatalogue (or their JSON round trips).
  * Unsafe preferences are retained for caller resolution, never silently pruned.
+ * A source appended to an existing preference needs resolution: one snapshot
+ * cannot tell a new source from an excluded one that was removed and re-added.
  */
 export function updateReconciliationConfiguration(
-  input: ReconciliationConfiguration,
+  input: unknown,
   previousCatalogue: MeasurementCatalogue,
   nextCatalogue: MeasurementCatalogue
 ): ConfigurationUpdateResult {
+  for (const [name, catalogue] of [
+    ['Previous', previousCatalogue],
+    ['Next', nextCatalogue]
+  ] as const) {
+    if (!isCatalogueSnapshot(catalogue)) {
+      const message = `${name} catalogue must be a complete catalogue snapshot.`;
+      const problems: ConfigurationProblem[] = [{ code: 'invalid-catalogue', path: '', message }];
+      return { ok: false, proposedConfiguration: null, changes: [], conflicts: [], problems };
+    }
+  }
+
   const baseline = validateReconciliationConfiguration(input, previousCatalogue);
   if (!baseline.ok) {
     return { ok: false, proposedConfiguration: null, changes: [], conflicts: [], problems: baseline.problems };
@@ -346,13 +387,14 @@ export function updateReconciliationConfiguration(
     for (const source of next.sources) {
       const oldSource = oldSources.get(source.connector);
       if (!oldSource) {
+        const appended = preference !== undefined && next.shared;
         changes.push({
           code: 'source-added',
           key: next.key,
           connector: source.connector,
-          requiresResolution: false
+          requiresResolution: appended
         });
-        if (preference && next.shared) preference.sourcePriority.push(source.connector);
+        if (appended) preference.sourcePriority.push(source.connector);
       } else if (declarationSignatures(oldSource.declarations) !== declarationSignatures(source.declarations)) {
         changes.push({
           code: 'declarations-changed',

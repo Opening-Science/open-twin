@@ -488,9 +488,11 @@ persisted with the preferences: version numbers alone cannot reconstruct changed
 definitions or distinguish user exclusions from newly available sources. The
 baseline configuration must validate before an update can be proposed.
 
-Updates preserve priorities, exclusions and modes, append only genuinely new
-supporting sources in next registration order, and default newly shared keys to
-strict. New unique keys get no entry. The result contains an independent proposal,
+Updates preserve priorities, exclusions and modes, append sources absent from
+the previous snapshot in next registration order, and default newly shared keys
+to strict. A source appended to an existing preference requires resolution: one
+snapshot cannot tell a new source from an excluded one that was removed and
+re-added. New unique keys get no entry. The result contains an independent proposal,
 a change report, conflicts requiring explicit resolution, and validation problems.
 Removed configured measurements, shared-to-unique transitions and removed listed
 sources block the proposal without dropping preferences or promoting a source.
@@ -505,8 +507,8 @@ bumps alone do not make unchanged definitions/declarations incompatible.
 Callers must explicitly resolve structural conflicts and validate the edited
 proposal, and separately review/accept or migrate semantic conflicts. Structural
 validation cannot establish semantic compatibility. No API auto-accepts conflicts.
-An invalid baseline returns no proposal; other blocked updates retain one for
-review and editing. Neither the old inputs nor stored preferences are mutated.
+An invalid baseline or a corrupt catalogue snapshot returns no proposal; other
+blocked updates retain one for review and editing. Neither the old inputs nor stored preferences are mutated.
 
 **Scope.** Generation, validation and updates require no credentials, network or
 bundles. Only explicit save-enabled generation writes files; validation and updates
