@@ -21,11 +21,15 @@ describe('WhoopSleepSchema timezone_offset', () => {
     expect(parsed.timezone_offset).toBe(offset);
   });
 
+  it('keeps UTC written as "Z" as +00:00', () => {
+    expect(WhoopSleepSchema.parse({ ...sleep, timezone_offset: 'Z' }).timezone_offset).toBe('+00:00');
+  });
+
   it('leaves the offset absent when WHOOP omits it', () => {
     expect(WhoopSleepSchema.parse(sleep).timezone_offset).toBeUndefined();
   });
 
-  it.each(['+1:00', '0100', '+01', 'Z', '+15:00', '+01:60', 'Europe/Berlin', ''])('rejects %j', (offset) => {
+  it.each(['+1:00', '0100', '+01', 'z', '+15:00', '+01:60', 'Europe/Berlin', ''])('rejects %j', (offset) => {
     expect(WhoopSleepSchema.safeParse({ ...sleep, timezone_offset: offset }).success).toBe(false);
   });
 
