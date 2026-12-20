@@ -20,14 +20,7 @@ import type { OperationOutcome, OperationOutcomeIssue } from 'fhir/r4.js';
  * actionable and safe to log.
  */
 export type ConnectorErrorCode =
-  | 'auth'
-  | 'rate_limit'
-  | 'not_found'
-  | 'validation'
-  | 'transport'
-  | 'unsupported'
-  | 'server'
-  | 'unknown';
+  'auth' | 'rate_limit' | 'not_found' | 'validation' | 'transport' | 'unsupported' | 'server' | 'unknown';
 
 export interface ConnectorErrorInit {
   code: ConnectorErrorCode;

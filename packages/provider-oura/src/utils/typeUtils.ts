@@ -68,5 +68,4 @@ export type AllScopesHaveASchema = AssertNever<Exclude<SupportedScope, ListScope
 
 /** A parsed response that still knows which endpoint it came from. */
 export type OuraTypedData =
-  | { type: 'personal_info'; data: OuraPersonal }
-  | { [K in ListScope]: { type: K; data: OuraListData[K] } }[ListScope];
+  { type: 'personal_info'; data: OuraPersonal } | { [K in ListScope]: { type: K; data: OuraListData[K] } }[ListScope];
