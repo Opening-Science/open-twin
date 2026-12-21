@@ -320,7 +320,7 @@ function sourceRemovalChange(
  * cannot tell a new source from an excluded one that was removed and re-added.
  */
 export function updateReconciliationConfiguration(
-  input: unknown,
+  input: ReconciliationConfiguration,
   previousCatalogue: MeasurementCatalogue,
   nextCatalogue: MeasurementCatalogue
 ): ConfigurationUpdateResult {

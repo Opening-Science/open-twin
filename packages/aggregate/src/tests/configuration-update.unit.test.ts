@@ -93,6 +93,7 @@ describe('updateReconciliationConfiguration', () => {
     const removed = updateReconciliationConfiguration(input, full, withoutC);
     expect(removed.ok).toBe(true);
     expect(removed.proposedConfiguration).toEqual(input);
+    if (!removed.proposedConfiguration) throw new Error('The removal should propose a configuration.');
 
     const returned = updateReconciliationConfiguration(removed.proposedConfiguration, withoutC, full);
     expect(returned.ok).toBe(false);
@@ -127,13 +128,6 @@ describe('updateReconciliationConfiguration', () => {
         problems: [{ code: 'invalid-catalogue', path: '', message: expect.any(String) }]
       });
     }
-  });
-
-  it('accepts unknown input and reports a non-object as invalid', () => {
-    const result = updateReconciliationConfiguration('not a configuration', previous, previous);
-    expect(result.ok).toBe(false);
-    expect(result.proposedConfiguration).toBeNull();
-    expect(result.problems).toEqual([{ code: 'invalid-shape', path: '', message: 'Configuration must be an object.' }]);
   });
 
   it('recognizes newly supported keys on an already registered connector as new sources', () => {
