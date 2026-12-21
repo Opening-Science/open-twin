@@ -1,4 +1,4 @@
-import type { health_v4 } from 'googleapis';
+import type { health_v4 } from '@googleapis/health';
 import { describe, expect, it } from 'vitest';
 import {
   mapElectrocardiogramToFHIR,

@@ -5,6 +5,8 @@
  * CORRECTNESS: UCUM gate for quantities; signed allowlist (verify/terminology-allowlist.json) for LOINC/SNOMED emitted via helpers.
  * GOTCHA: No live Google Health sandbox fixture yet — structural tests are not an oracle (BUILD-SUMMARY).
  */
+
+import type { health_v4 } from '@googleapis/health';
 import {
   type CodingInput,
   codeableConcept,
@@ -18,7 +20,6 @@ import {
   type UcumUnit
 } from '@open-twin/fhir-core';
 import type { CodeableConcept, Extension, Identifier, Observation, Period, Quantity, Reference } from 'fhir/r4.js';
-import type { health_v4 } from 'googleapis';
 
 // This file used to re-export part of `@open-twin/fhir-core` so mappers could import
 // everything from one place. That re-export could not be written cleanly: biome's
