@@ -60,8 +60,7 @@ export interface ConfigurationProblem {
 }
 
 export type ConfigurationValidationResult =
-  | { ok: true; configuration: ReconciliationConfiguration }
-  | { ok: false; problems: ConfigurationProblem[] };
+  { ok: true; configuration: ReconciliationConfiguration } | { ok: false; problems: ConfigurationProblem[] };
 
 export interface CatalogueChange {
   code:

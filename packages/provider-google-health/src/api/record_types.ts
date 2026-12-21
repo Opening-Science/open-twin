@@ -4,8 +4,9 @@
 GOVERNED BY: DECISIONS.md#d5
  * CORRECTNESS: NONE — see docs/findings/no-external-authority.md
  */
+
+import type { health_v4 } from '@googleapis/health';
 import { ConnectorError } from '@open-twin/fhir-core';
-import type { health_v4 } from 'googleapis';
 
 export const DAILY_TYPES = [
   'daily-heart-rate-variability',

@@ -32,15 +32,15 @@
   "author": "Open Science Foundation",
   "license": "MIT",
   "dependencies": {
-    "@googleapis/health": "7.1.0",
+    "@googleapis/health": "7.2.0",
     "@open-twin/fhir-core": "workspace:^",
     "@types/fhir": "0.0.44",
-    "@types/node": ">=26.6.11",
+    "@types/node": ">=26.6.12",
     "googleapis": "191.0.0"
   },
   "devDependencies": {
     "@lhncbc/ucum-lhc": "8.0.1",
-    "@rollup/plugin-swc": "0.4.1",
+    "@rollup/plugin-swc": "0.5.0",
     "jest-extended": "7.0.0",
     "reflect-metadata": "0.2.2",
     "tsup": "9.0.0",

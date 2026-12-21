@@ -5,6 +5,8 @@
  * CORRECTNESS: signed review record (verify/terminology-allowlist.json) for LOINC/SNOMED emitted here; UCUM gate for quantities.
  * GOTCHA: No live Google Health sandbox fixture yet — structural tests are not an oracle (BUILD-SUMMARY).
  */
+
+import type { health_v4 } from '@googleapis/health';
 import {
   CATEGORY,
   codeableConcept,
@@ -15,7 +17,6 @@ import {
   UCUM
 } from '@open-twin/fhir-core';
 import type { Observation } from 'fhir/r4.js';
-import type { health_v4 } from 'googleapis';
 import {
   createGoogleObservation,
   type DataPointMeta,

@@ -5,7 +5,7 @@
  * CORRECTNESS: NONE — see docs/findings/no-external-authority.md
  * GOTCHA: Shapes follow the Google Health API v4 discovery document: int64 fields arrive as JSON strings, lengths in millimetres, mass in grams. Records marked "coverage" carry an UNSPECIFIED or omitted enum the API can send but a real sync rarely does; they exist so the declarations for those codes are exercised.
  */
-import type { health_v4 } from 'googleapis';
+import type { health_v4 } from '@googleapis/health';
 
 const DATE = { year: 2026, month: 7, day: 7 };
 const SAMPLE_TIME = { physicalTime: '2026-07-07T05:40:29.354Z', utcOffset: '7200s' };
