@@ -5,9 +5,9 @@ GOVERNED BY: DECISIONS.md#d8
  * CORRECTNESS: NONE — see docs/findings/no-external-authority.md
  * GOTCHA: Hosts still need durable token persistence; TokenStore interfaces are not implemented in-tree.
  */
-import { health } from '@googleapis/health';
+import { health, type health_v4 } from '@googleapis/health';
 import { ConnectorError, fromHttpStatus, parseRetryAfter } from '@open-twin/fhir-core';
-import { type Auth, google, type health_v4 } from 'googleapis';
+import { type Auth, google } from 'googleapis';
 import type { GoogleHealthAppConfig } from '../config/config';
 import { SUPPORTED_SCOPES } from '../config/constants';
 import { type AllType, type AllTypes, buildTypeFilter, type QueryWindow, resolveWindow } from './record_types';

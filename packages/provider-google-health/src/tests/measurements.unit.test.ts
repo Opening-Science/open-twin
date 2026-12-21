@@ -1,3 +1,4 @@
+import type { health_v4 } from '@googleapis/health';
 import {
   auditMeasurementDeclarations,
   declarationAddress,
@@ -6,7 +7,6 @@ import {
   validateMeasurementDeclarations
 } from '@open-twin/fhir-core';
 import type { Bundle, Observation } from 'fhir/r4.js';
-import type { health_v4 } from 'googleapis';
 import { describe, expect, it } from 'vitest';
 import { GOOGLE_HEALTH_MEASUREMENTS } from '..';
 import { buildBundleFromResponses } from '../fhir/bundleBuilder';
