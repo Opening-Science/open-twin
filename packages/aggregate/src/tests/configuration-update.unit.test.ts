@@ -115,7 +115,12 @@ describe('updateReconciliationConfiguration', () => {
       null,
       {},
       { ...previous, entries: [{ key: sleep.key }] },
-      JSON.parse(JSON.stringify(previous).replace('"sources":[', '"sources":[null,'))
+      JSON.parse(JSON.stringify(previous).replace('"sources":[', '"sources":[null,')),
+      // Incomplete: no schema or definitions version, no connectors.
+      { entries: [] },
+      // Sparse: `every` alone would skip the holes.
+      { ...previous, entries: new Array(1) },
+      { ...previous, entries: [{ ...previous.entries[0], sources: new Array(1) }] }
     ];
     for (const catalogue of corrupt) {
       const [before, after] = order(catalogue) as [MeasurementCatalogue, MeasurementCatalogue];
@@ -352,6 +357,14 @@ describe('updateReconciliationConfiguration', () => {
     const result = updateReconciliationConfiguration(edited(), previous, next);
     expect(result.ok).toBe(false);
     expect(result.conflicts).toEqual([{ code: 'schema-changed', requiresResolution: true }]);
+    expect(result.proposedConfiguration).toEqual(edited());
+  });
+
+  it('reports a schema change even when the new schema shapes its entries differently', () => {
+    const next = { schemaVersion: 2, definitionsVersion: 1, connectors: [], entries: [{ key: sleep.key }] };
+    const result = updateReconciliationConfiguration(edited(), previous, next as unknown as MeasurementCatalogue);
+    expect(result.conflicts).toEqual([{ code: 'schema-changed', requiresResolution: true }]);
+    expect(result.problems).toEqual([]);
     expect(result.proposedConfiguration).toEqual(edited());
   });
 

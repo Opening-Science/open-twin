@@ -271,22 +271,34 @@ function declarationSignatures(declarations: MeasurementDeclaration[]): string {
   );
 }
 
+/** Every slot of an array matches, holes included (`every` alone skips them). */
+function everySlot(value: unknown, matches: (item: unknown) => boolean): boolean {
+  return Array.isArray(value) && Array.from(value, matches).every(Boolean);
+}
+
+/** Enough of a snapshot to compare its schema version, without reading its entries. */
+function hasSchemaVersion(value: unknown): value is Record<string, unknown> & { schemaVersion: number } {
+  return isRecord(value) && typeof value.schemaVersion === 'number';
+}
+
 function isCatalogueSnapshot(value: unknown): value is MeasurementCatalogue {
-  if (!isRecord(value) || !Array.isArray(value.entries)) return false;
-  return value.entries.every(
+  if (!hasSchemaVersion(value) || typeof value.definitionsVersion !== 'number') return false;
+  if (!everySlot(value.connectors, isRecord)) return false;
+  return everySlot(
+    value.entries,
     (entry: unknown) =>
       isRecord(entry) &&
       typeof entry.key === 'string' &&
       typeof entry.shared === 'boolean' &&
       isRecord(entry.definition) &&
       isRecord(entry.definition.context) &&
-      Array.isArray(entry.sources) &&
-      entry.sources.every(
+      everySlot(
+        entry.sources,
         (source: unknown) =>
           isRecord(source) &&
           typeof source.connector === 'string' &&
-          Array.isArray(source.declarations) &&
-          source.declarations.every(
+          everySlot(
+            source.declarations,
             (declaration: unknown) =>
               isRecord(declaration) &&
               isRecord(declaration.coding) &&
@@ -323,16 +335,13 @@ export function updateReconciliationConfiguration(
   previousCatalogue: MeasurementCatalogue,
   nextCatalogue: MeasurementCatalogue
 ): ConfigurationUpdateResult {
-  for (const [name, catalogue] of [
-    ['Previous', previousCatalogue],
-    ['Next', nextCatalogue]
-  ] as const) {
-    if (!isCatalogueSnapshot(catalogue)) {
-      const message = `${name} catalogue must be a complete catalogue snapshot.`;
-      const problems: ConfigurationProblem[] = [{ code: 'invalid-catalogue', path: '', message }];
-      return { ok: false, proposedConfiguration: null, changes: [], conflicts: [], problems };
-    }
-  }
+  const invalidCatalogue = (name: string): ConfigurationUpdateResult => {
+    const message = `${name} catalogue must be a complete catalogue snapshot.`;
+    const problems: ConfigurationProblem[] = [{ code: 'invalid-catalogue', path: '', message }];
+    return { ok: false, proposedConfiguration: null, changes: [], conflicts: [], problems };
+  };
+  if (!isCatalogueSnapshot(previousCatalogue)) return invalidCatalogue('Previous');
+  if (!hasSchemaVersion(nextCatalogue)) return invalidCatalogue('Next');
 
   const baseline = validateReconciliationConfiguration(input, previousCatalogue);
   if (!baseline.ok) {
@@ -341,10 +350,12 @@ export function updateReconciliationConfiguration(
 
   const proposedConfiguration = baseline.configuration;
   const changes: CatalogueChange[] = [];
+  // A new schema blocks the update before its entries are read with this schema's rules.
   if (previousCatalogue.schemaVersion !== nextCatalogue.schemaVersion) {
     changes.push({ code: 'schema-changed', requiresResolution: true });
     return { ok: false, proposedConfiguration, changes, conflicts: [...changes], problems: [] };
   }
+  if (!isCatalogueSnapshot(nextCatalogue)) return invalidCatalogue('Next');
 
   const previousEntries = new Map(previousCatalogue.entries.map((entry) => [entry.key, entry]));
   const nextEntries = new Map(nextCatalogue.entries.map((entry) => [entry.key, entry]));
