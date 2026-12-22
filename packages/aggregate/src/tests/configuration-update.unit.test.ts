@@ -53,7 +53,7 @@ describe('updateReconciliationConfiguration', () => {
     });
   });
 
-  it('appends only genuinely new supporting sources in next registration order', () => {
+  it('appends new supporting sources in next registration order, pending resolution', () => {
     const next = createMeasurementCatalogue([
       registration('source-e', [sleep]),
       c,
@@ -62,7 +62,7 @@ describe('updateReconciliationConfiguration', () => {
       a
     ]);
     const result = updateReconciliationConfiguration(edited(), previous, next);
-    expect(result.ok).toBe(true);
+    expect(result.ok).toBe(false);
     expect(result.proposedConfiguration?.measurements).toEqual({
       'total-sleep-time': {
         sourcePriority: ['source-b', 'source-a', 'source-e', 'source-d'],
@@ -71,10 +71,70 @@ describe('updateReconciliationConfiguration', () => {
       'resting-heart-rate': { sourcePriority: ['source-c', 'source-d'], missingData: 'strict' }
     });
     expect(result.changes).toEqual([
-      { code: 'source-added', key: heartRate.key, connector: 'source-d', requiresResolution: false },
-      { code: 'source-added', key: sleep.key, connector: 'source-e', requiresResolution: false },
-      { code: 'source-added', key: sleep.key, connector: 'source-d', requiresResolution: false }
+      { code: 'source-added', key: heartRate.key, connector: 'source-d', requiresResolution: true },
+      { code: 'source-added', key: sleep.key, connector: 'source-e', requiresResolution: true },
+      { code: 'source-added', key: sleep.key, connector: 'source-d', requiresResolution: true }
     ]);
+    expect(result.conflicts).toEqual(result.changes);
+    expect(result.problems).toEqual([]);
+  });
+
+  it('makes an excluded source that is removed and re-added a conflict, not a silent fallback', () => {
+    const sleepA = registration('source-a', [sleep]);
+    const sleepB = registration('source-b', [sleep]);
+    const sleepC = registration('source-c', [sleep]);
+    const full = createMeasurementCatalogue([sleepA, sleepB, sleepC]);
+    const withoutC = createMeasurementCatalogue([sleepA, sleepB]);
+    const input: ReconciliationConfiguration = {
+      version: 1,
+      measurements: { [sleep.key]: { sourcePriority: ['source-b', 'source-a'], missingData: 'fallback' } }
+    };
+
+    const removed = updateReconciliationConfiguration(input, full, withoutC);
+    expect(removed.ok).toBe(true);
+    expect(removed.proposedConfiguration).toEqual(input);
+    if (!removed.proposedConfiguration) throw new Error('The removal should propose a configuration.');
+
+    const returned = updateReconciliationConfiguration(removed.proposedConfiguration, withoutC, full);
+    expect(returned.ok).toBe(false);
+    expect(returned.conflicts).toEqual([
+      { code: 'source-added', key: sleep.key, connector: 'source-c', requiresResolution: true }
+    ]);
+    expect(returned.proposedConfiguration?.measurements[sleep.key]?.sourcePriority).toEqual([
+      'source-b',
+      'source-a',
+      'source-c'
+    ]);
+  });
+
+  it.each([
+    ['previous', (catalogue: unknown) => [catalogue, previous]],
+    ['next', (catalogue: unknown) => [previous, catalogue]]
+  ] as const)('returns ok: false for a corrupt %s catalogue snapshot instead of throwing', (_, order) => {
+    const corrupt: unknown[] = [
+      null,
+      {},
+      { ...previous, entries: [{ key: sleep.key }] },
+      JSON.parse(JSON.stringify(previous).replace('"sources":[', '"sources":[null,')),
+      // Incomplete: no schema or definitions version, no connectors.
+      { entries: [] },
+      // Sparse: `every` alone would skip the holes.
+      { ...previous, entries: new Array(1) },
+      { ...previous, connectors: [{}] },
+      { ...previous, connectors: [{ connector: 'source-a', version: '1' }] },
+      { ...previous, entries: [{ ...previous.entries[0], sources: new Array(1) }] }
+    ];
+    for (const catalogue of corrupt) {
+      const [before, after] = order(catalogue) as [MeasurementCatalogue, MeasurementCatalogue];
+      const result = updateReconciliationConfiguration(edited(), before, after);
+      expect(result).toEqual({
+        ok: false,
+        proposedConfiguration: null,
+        changes: [],
+        conflicts: [],
+        problems: [{ code: 'invalid-catalogue', path: '', message: expect.any(String) }]
+      });
+    }
   });
 
   it('recognizes newly supported keys on an already registered connector as new sources', () => {
@@ -302,6 +362,20 @@ describe('updateReconciliationConfiguration', () => {
     expect(result.proposedConfiguration).toEqual(edited());
   });
 
+  it('accepts a snapshot with no registered connectors', () => {
+    const empty = { ...previous, connectors: [] };
+    const result = updateReconciliationConfiguration(edited(), empty, empty);
+    expect(result.problems.map((problem) => problem.code)).not.toContain('invalid-catalogue');
+  });
+
+  it('reports a schema change even when the new schema shapes its entries differently', () => {
+    const next = { schemaVersion: 2, definitionsVersion: 1, connectors: [], entries: [{ key: sleep.key }] };
+    const result = updateReconciliationConfiguration(edited(), previous, next as unknown as MeasurementCatalogue);
+    expect(result.conflicts).toEqual([{ code: 'schema-changed', requiresResolution: true }]);
+    expect(result.problems).toEqual([]);
+    expect(result.proposedConfiguration).toEqual(edited());
+  });
+
   it('rejects invalid baseline preferences rather than repairing them using the new catalogue', () => {
     const input = edited();
     input.measurements[sleep.key] = { sourcePriority: ['new-source'], missingData: 'strict' };
@@ -330,7 +404,9 @@ describe('updateReconciliationConfiguration', () => {
     freeze(baseline);
     freeze(next);
     const first = updateReconciliationConfiguration(input, baseline, next);
-    expect(first.ok).toBe(true);
+    expect(first.conflicts).toEqual([
+      { code: 'source-added', key: sleep.key, connector: 'source-d', requiresResolution: true }
+    ]);
     expect(first).toEqual(updateReconciliationConfiguration(input, baseline, next));
     first.proposedConfiguration?.measurements[sleep.key]?.sourcePriority.reverse();
     expect(JSON.stringify([input, baseline, next])).toBe(before);
