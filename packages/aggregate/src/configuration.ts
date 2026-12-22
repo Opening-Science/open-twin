@@ -283,7 +283,9 @@ function hasSchemaVersion(value: unknown): value is Record<string, unknown> & { 
 
 function isCatalogueSnapshot(value: unknown): value is MeasurementCatalogue {
   if (!hasSchemaVersion(value) || typeof value.definitionsVersion !== 'number') return false;
-  if (!everySlot(value.connectors, isRecord)) return false;
+  const isConnector = (item: unknown) =>
+    isRecord(item) && typeof item.connector === 'string' && typeof item.version === 'number';
+  if (!everySlot(value.connectors, isConnector)) return false;
   return everySlot(
     value.entries,
     (entry: unknown) =>

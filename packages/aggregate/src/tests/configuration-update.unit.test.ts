@@ -120,6 +120,8 @@ describe('updateReconciliationConfiguration', () => {
       { entries: [] },
       // Sparse: `every` alone would skip the holes.
       { ...previous, entries: new Array(1) },
+      { ...previous, connectors: [{}] },
+      { ...previous, connectors: [{ connector: 'source-a', version: '1' }] },
       { ...previous, entries: [{ ...previous.entries[0], sources: new Array(1) }] }
     ];
     for (const catalogue of corrupt) {
@@ -358,6 +360,12 @@ describe('updateReconciliationConfiguration', () => {
     expect(result.ok).toBe(false);
     expect(result.conflicts).toEqual([{ code: 'schema-changed', requiresResolution: true }]);
     expect(result.proposedConfiguration).toEqual(edited());
+  });
+
+  it('accepts a snapshot with no registered connectors', () => {
+    const empty = { ...previous, connectors: [] };
+    const result = updateReconciliationConfiguration(edited(), empty, empty);
+    expect(result.problems.map((problem) => problem.code)).not.toContain('invalid-catalogue');
   });
 
   it('reports a schema change even when the new schema shapes its entries differently', () => {
