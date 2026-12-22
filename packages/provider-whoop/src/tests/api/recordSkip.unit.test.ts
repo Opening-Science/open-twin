@@ -17,7 +17,7 @@ const sleep = (id: string, day: string, timezone_offset: unknown) => ({
   nap: false
 });
 
-const stubWhoop = (secondPage: unknown[]) =>
+const stubWhoop = (secondPage: unknown[] | Response) =>
   vi.stubGlobal(
     'fetch',
     vi.fn((input: RequestInfo | URL) => {
@@ -27,7 +27,9 @@ const stubWhoop = (secondPage: unknown[]) =>
       if (url.pathname.endsWith('/recovery')) return page([{ sleep_id: 's1', score: { recovery_score: 60 } }]);
       if (url.pathname.endsWith('/activity/sleep'))
         return url.searchParams.get('nextToken') === 'page-2'
-          ? page(secondPage)
+          ? secondPage instanceof Response
+            ? secondPage
+            : page(secondPage)
           : page([sleep('s1', '2026-06-01', '+01:00')], 'page-2');
       return page([]);
     })
@@ -65,5 +67,23 @@ describe('one WHOOP record in an unexpected shape', () => {
     expect(issues?.issue[0]?.diagnostics).toContain('Skipped 1 Whoop sleep record(s)');
     // The skipped record's content is not in the issue.
     expect(JSON.stringify(issues)).not.toContain('Europe/Berlin');
+  });
+});
+
+describe('a later WHOOP page that fails as a whole', () => {
+  it('keeps the sleep from the page before an HTTP error, and reports the error', async () => {
+    stubWhoop(new Response('', { status: 500 }));
+    const { data, issues } = await fetchWindow();
+    expect(data.sleep.map(({ id }) => id)).toEqual(['s1']);
+    expect(data.recovery).toHaveLength(1);
+    expect(issues?.issue).toHaveLength(1);
+  });
+
+  it('keeps the sleep from the page before a page in the wrong shape, and reports it', async () => {
+    stubWhoop(new Response(JSON.stringify({ unexpected: true }), { status: 200 }));
+    const { data, issues } = await fetchWindow();
+    expect(data.sleep.map(({ id }) => id)).toEqual(['s1']);
+    expect(issues?.issue).toHaveLength(1);
+    expect(issues?.issue[0]?.diagnostics).toContain('did not match the expected shape');
   });
 });
