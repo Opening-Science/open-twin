@@ -18,7 +18,7 @@ exports[`getFhirBundleFromBodyloopMeasurementData (integration) > maps a bodyloo
             {
               "code": "vitronic",
               "system": "http://opentwin.ch/fhir/CodeSystem/connector",
-              "version": "0.1.0",
+              "version": "<package version>",
             },
           ],
         },
@@ -158,7 +158,7 @@ exports[`getFhirBundleFromBodyloopMeasurementData (integration) > maps a bodyloo
             {
               "code": "vitronic",
               "system": "http://opentwin.ch/fhir/CodeSystem/connector",
-              "version": "0.1.0",
+              "version": "<package version>",
             },
           ],
         },
@@ -308,7 +308,7 @@ exports[`getFhirBundleFromBodyloopMeasurementData (integration) > maps a bodyloo
             {
               "code": "vitronic",
               "system": "http://opentwin.ch/fhir/CodeSystem/connector",
-              "version": "0.1.0",
+              "version": "<package version>",
             },
           ],
         },
@@ -444,7 +444,7 @@ exports[`getFhirBundleFromBodyloopMeasurementData (integration) > maps a bodyloo
             {
               "code": "vitronic",
               "system": "http://opentwin.ch/fhir/CodeSystem/connector",
-              "version": "0.1.0",
+              "version": "<package version>",
             },
           ],
         },
@@ -574,7 +574,7 @@ exports[`getFhirBundleFromBodyloopMeasurementData (integration) > maps a bodyloo
             {
               "code": "vitronic",
               "system": "http://opentwin.ch/fhir/CodeSystem/connector",
-              "version": "0.1.0",
+              "version": "<package version>",
             },
           ],
         },
@@ -736,7 +736,7 @@ exports[`getFhirBundleFromBodyloopMeasurementData (integration) > maps a bodyloo
             {
               "code": "vitronic",
               "system": "http://opentwin.ch/fhir/CodeSystem/connector",
-              "version": "0.1.0",
+              "version": "<package version>",
             },
           ],
         },
@@ -889,7 +889,7 @@ exports[`getFhirBundleFromBodyloopMeasurementData (integration) > maps a bodyloo
             {
               "code": "vitronic",
               "system": "http://opentwin.ch/fhir/CodeSystem/connector",
-              "version": "0.1.0",
+              "version": "<package version>",
             },
           ],
         },
@@ -1042,7 +1042,7 @@ exports[`getFhirBundleFromBodyloopMeasurementData (integration) > maps a bodyloo
             {
               "code": "vitronic",
               "system": "http://opentwin.ch/fhir/CodeSystem/connector",
-              "version": "0.1.0",
+              "version": "<package version>",
             },
           ],
         },
@@ -1123,7 +1123,7 @@ exports[`getFhirBundleFromBodyloopMeasurementData (integration) > maps a bodyloo
             {
               "code": "vitronic",
               "system": "http://opentwin.ch/fhir/CodeSystem/connector",
-              "version": "0.1.0",
+              "version": "<package version>",
             },
           ],
         },
@@ -1304,7 +1304,7 @@ exports[`getFhirBundleFromBodyloopMeasurementData (integration) > maps a bodyloo
             {
               "code": "vitronic",
               "system": "http://opentwin.ch/fhir/CodeSystem/connector",
-              "version": "0.1.0",
+              "version": "<package version>",
             },
           ],
         },
@@ -1362,7 +1362,7 @@ exports[`getFhirBundleFromBodyloopMeasurementData (integration) > maps a bodyloo
             {
               "code": "vitronic",
               "system": "http://opentwin.ch/fhir/CodeSystem/connector",
-              "version": "0.1.0",
+              "version": "<package version>",
             },
           ],
         },
@@ -1421,7 +1421,7 @@ exports[`getFhirBundleFromBodyloopMeasurementData (integration) > maps a bodyloo
             {
               "code": "vitronic",
               "system": "http://opentwin.ch/fhir/CodeSystem/connector",
-              "version": "0.1.0",
+              "version": "<package version>",
             },
           ],
         },
@@ -1491,7 +1491,7 @@ exports[`getFhirBundleFromBodyloopMeasurementData (integration) > maps a bodyloo
             {
               "code": "vitronic",
               "system": "http://opentwin.ch/fhir/CodeSystem/connector",
-              "version": "0.1.0",
+              "version": "<package version>",
             },
           ],
         },
@@ -1509,7 +1509,7 @@ exports[`getFhirBundleFromBodyloopMeasurementData (integration) > maps a bodyloo
       {
         "code": "vitronic",
         "system": "http://opentwin.ch/fhir/CodeSystem/connector",
-        "version": "0.1.0",
+        "version": "<package version>",
       },
     ],
   },

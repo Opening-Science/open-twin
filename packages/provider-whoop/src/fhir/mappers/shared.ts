@@ -6,8 +6,9 @@ GOVERNED BY: DECISIONS.md#d4
  */
 import { type CodingInput, deterministicId, SYSTEMS } from '@open-twin/fhir-core';
 import type { Identifier, Reference } from 'fhir/r4.js';
+import { version } from '../../../package.json';
 
-export const CONNECTOR = { connector: 'whoop', version: '0.1.0' };
+export const CONNECTOR = { connector: 'whoop', version };
 
 export function whoopCoding(code: string, display?: string): CodingInput {
   return display === undefined ? { system: SYSTEMS.WHOOP, code } : { system: SYSTEMS.WHOOP, code, display };
