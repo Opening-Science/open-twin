@@ -229,6 +229,20 @@ test('version PRs use Changesets v2 inputs and preserve signed commits and draft
   assert.match(inputs, /^ {10}create-github-releases: false$/m);
 });
 
+test('the version PR gets its Verify run, since its token-pushed commits start no workflows', () => {
+  const workflow = readFileSync(join(ROOT, '.github/workflows/release.yml'), 'utf8');
+  const job = workflow.slice(workflow.indexOf('  version-pr:'), workflow.indexOf('\n  prepare:'));
+  assert.match(job, /^ {6}actions: write$/m);
+  assert.match(job, /^ {6}- id: changesets\n {8}uses: changesets\/action@/m);
+  assert.match(job, /^ {8}if: steps\.changesets\.outputs\.pr-number != ''$/m);
+  assert.match(
+    job,
+    /^ {8}run: gh workflow run verify\.yml --repo "\$GITHUB_REPOSITORY" --ref changeset-release\/main$/m
+  );
+  const verify = readFileSync(join(ROOT, '.github/workflows/verify.yml'), 'utf8');
+  assert.match(verify, /^ {2}workflow_dispatch:$/m);
+});
+
 test('publication uses repository signing secrets and npm OIDC without a GitHub Environment', () => {
   const workflow = readFileSync(join(ROOT, '.github/workflows/release.yml'), 'utf8');
   assert.doesNotMatch(workflow, /^\s*environment:/m);
