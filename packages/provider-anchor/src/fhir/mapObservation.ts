@@ -16,6 +16,7 @@ import {
   subjectReference
 } from '@open-twin/fhir-core';
 import type { Extension, Observation, ObservationReferenceRange, Reference } from 'fhir/r4.js';
+import { version } from '../../package.json';
 import { getBiomarker, getReferenceInterval, isInterpretiveBandId } from '../catalogue.js';
 import {
   assertValidCollectionContext,
@@ -29,7 +30,7 @@ import { AnchorIngestError } from '../errors.js';
 import { isPhysiologicallyPossible } from '../physiology.js';
 import { resolveUcumUnit, unitCommensurableWithLoinc } from '../units.js';
 
-export const CONNECTOR = { connector: 'anchor', version: '0.1.0' } as const;
+export const CONNECTOR = { connector: 'anchor', version } as const;
 
 export interface BiomarkerMeasurement {
   biomarker_id: string;

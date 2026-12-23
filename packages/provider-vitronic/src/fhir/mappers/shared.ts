@@ -25,13 +25,14 @@ import type {
   Quantity,
   Reference
 } from 'fhir/r4.js';
+import { version } from '../../../package.json';
 import type { CommonType } from '../../api/schemas/common';
 import type { Scope } from '../../config/constants';
 
 export { dataAbsentReason, numericComponent, optionalNumericComponent, SYSTEMS, UCUM };
 
 /** Tagged onto every bundle so output is traceable to a connector release. */
-export const CONNECTOR = { connector: 'vitronic', version: '0.1.0' } as const;
+export const CONNECTOR = { connector: 'vitronic', version } as const;
 
 /**
  * Foundation-controlled base for the BodyLoop concepts FHIR has no element for.
