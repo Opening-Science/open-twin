@@ -6,6 +6,7 @@ import type { ScopeResult } from '../../api/client';
 import type { Viatar } from '../../api/schemas/viatars';
 import type { Scope } from '../../config/constants';
 import { getFhirBundleFromBodyloopMeasurementData } from '../../fhir/bundleBuilder';
+import { CONNECTOR } from '../../fhir/mappers/shared';
 import { samplePayload } from '../fixtures/samplePayload';
 
 const VITRONIC = 'http://opentwin.ch/fhir/CodeSystem/vitronic';
@@ -66,7 +67,10 @@ describe('getFhirBundleFromBodyloopMeasurementData (integration)', () => {
     expect(bundle.entry).toHaveLength(13);
     expect(observationsFrom(bundle)).toHaveLength(12);
 
-    expect(bundle).toMatchSnapshot();
+    // The connector tag carries the package version, which every release moves;
+    // the snapshot holds the mapping, and the tag is checked below.
+    const tagged = `"version":"${CONNECTOR.version}"`;
+    expect(JSON.parse(JSON.stringify(bundle).replaceAll(tagged, '"version":"<package version>"'))).toMatchSnapshot();
   });
 
   it('returns an empty-of-measurements bundle when no data is available', async () => {
@@ -158,7 +162,7 @@ describe('getFhirBundleFromBodyloopMeasurementData (integration)', () => {
       expect(bundle.id).toBeTypeOf('string');
       expect(bundle.timestamp).toBe(CRTIME);
       expect(bundle.meta?.tag).toEqual([
-        { system: 'http://opentwin.ch/fhir/CodeSystem/connector', code: 'vitronic', version: '0.1.0' }
+        { system: 'http://opentwin.ch/fhir/CodeSystem/connector', code: 'vitronic', version: CONNECTOR.version }
       ]);
       for (const entry of bundle.entry ?? []) {
         expect(entry.fullUrl).toBe(`urn:uuid:${entry.resource?.id}`);
