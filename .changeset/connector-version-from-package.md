@@ -1,5 +1,7 @@
 ---
 "@open-twin/aggregate": patch
+"@open-twin/genomics-vcf": patch
+"@open-twin/hl7v2": patch
 "@open-twin/provider-google-health": patch
 "@open-twin/open-wearables": patch
 "@open-twin/provider-oura": patch
