@@ -34,7 +34,8 @@ import { SYSTEMS } from '@open-twin/fhir-core';
 import { getOuraData } from '@open-twin/provider-oura';
 ```
 
-Public packages support ESM, Node >=20, and TypeScript declarations. Existing
+Public packages support ESM, Node >=20, and TypeScript declarations.
+`@open-twin/provider-google-health` needs Node >=22, because Google's libraries do. Existing
 schema subpaths remain available for Oura, VITRONIC, and OpenWearables. CommonJS
 support is not added. The published OpenWearables name is
 `@open-twin/open-wearables`, not its repository directory name.
