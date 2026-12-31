@@ -6,9 +6,10 @@ GOVERNED BY: DECISIONS.md#d4
  */
 import { type CodingInput, codeableConcept, deterministicId, SYSTEMS } from '@open-twin/fhir-core';
 import type { Identifier, Observation, Reference } from 'fhir/r4.js';
+import { version } from '../../../package.json';
 
 /** Identifies the connector and the release that produced a bundle (`connectorMeta`). */
-export const CONNECTOR = { connector: 'oura', version: '0.1.0' };
+export const CONNECTOR = { connector: 'oura', version };
 
 /**
  * Extension canonicals are Foundation-controlled, and one per concept.

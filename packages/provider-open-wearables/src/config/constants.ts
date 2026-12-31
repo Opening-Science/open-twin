@@ -4,10 +4,11 @@
 GOVERNED BY: DECISIONS.md#d9
  * CORRECTNESS: NONE — see docs/findings/no-external-authority.md
  */
+import { version } from '../../package.json';
 export const CONNECTOR = {
   connector: 'open-wearables',
-  /** Asserted equal to package.json by `bundleBuilder.integration.test.ts`. */
-  version: '0.1.0'
+  /** Read from package.json, so a release cannot leave the tag behind. */
+  version
 } as const;
 
 /**

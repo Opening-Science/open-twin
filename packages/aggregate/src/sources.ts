@@ -6,8 +6,9 @@
  */
 import { CONNECTOR_TAG_SYSTEM, ConnectorError } from '@open-twin/fhir-core';
 import type { Bundle } from 'fhir/r4.js';
+import { version } from '../package.json';
 
-export const AGGREGATOR = { connector: 'open-twin', version: '0.1.0' } as const;
+export const AGGREGATOR = { connector: 'open-twin', version } as const;
 
 export interface SourceBundle {
   /** The connector that produced it. Read from meta.tag when not given. */

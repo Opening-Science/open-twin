@@ -12,6 +12,7 @@ import {
   toOperationOutcome
 } from '@open-twin/fhir-core';
 import type { Bundle, FhirResource, OperationOutcome, Reference } from 'fhir/r4.js';
+import { version } from '../../package.json';
 import { CONNECTOR, IssueLog } from '../issues';
 import type { DatatypeContext } from '../v2/datatypes';
 import { v2Instant } from '../v2/datetime';
@@ -22,7 +23,7 @@ import { pv1ToEncounter } from './encounter';
 import { noteFrom, obxToObservation } from './observation';
 import { pidToPatient } from './patient';
 
-export const VERSION = '0.1.0';
+export const VERSION: string = version;
 
 const CONNECTOR_VERSION: ConnectorVersion = { connector: CONNECTOR, version: VERSION };
 

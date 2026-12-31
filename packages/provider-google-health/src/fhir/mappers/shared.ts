@@ -20,6 +20,7 @@ import {
   type UcumUnit
 } from '@open-twin/fhir-core';
 import type { CodeableConcept, Extension, Identifier, Observation, Period, Quantity, Reference } from 'fhir/r4.js';
+import { version } from '../../../package.json';
 
 // This file used to re-export part of `@open-twin/fhir-core` so mappers could import
 // everything from one place. That re-export could not be written cleanly: biome's
@@ -29,7 +30,7 @@ import type { CodeableConcept, Extension, Identifier, Observation, Period, Quant
 // this file exports only what is genuinely local to Google Health.
 
 /** Tags every emitted resource so a bundle is traceable to the release that produced it. */
-export const CONNECTOR = { connector: 'google-health', version: '0.1.0' } as const;
+export const CONNECTOR = { connector: 'google-health', version } as const;
 
 /**
  * Units this connector needs that `@open-twin/fhir-core`'s shared table does not yet

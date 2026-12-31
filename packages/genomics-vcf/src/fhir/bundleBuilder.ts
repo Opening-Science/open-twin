@@ -6,6 +6,7 @@ GOVERNED BY: DECISIONS.md#d5; DECISIONS.md#d6
  */
 import { buildBundle, patientUuid, subjectReference } from '@open-twin/fhir-core';
 import type { Bundle, FhirResource, OperationOutcome, Patient, Reference } from 'fhir/r4.js';
+import { version } from '../../package.json';
 import { CONNECTOR, fatal, IssueLog, type VcfIssueKind } from '../issues';
 import { classifyAlt } from '../vcf/alleles';
 import type { GenomicCoordinateSystem } from '../vcf/coordinates';
@@ -16,7 +17,7 @@ import { detectGenomeBuild, fileDateToFhirDate } from '../vcf/reference';
 import type { VcfGenotype, VcfRecord } from '../vcf/types';
 import { mapVariantToObservation } from './variant';
 
-export const CONNECTOR_VERSION = '0.1.0';
+export const CONNECTOR_VERSION: string = version;
 
 export interface VcfToFhirOptions {
   /**
