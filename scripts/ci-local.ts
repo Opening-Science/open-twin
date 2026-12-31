@@ -1,6 +1,6 @@
 /**
  * WHAT: Runs every blocking job of .github/workflows/verify.yml on this machine, in CI order, and prints one aggregate.
- * NOT:  Does not replace CI — it runs on your Node and OS, not ubuntu-latest + Node 22, and the
+ * NOT:  Does not replace CI — it runs on your Node and OS, not ubuntu-latest + Node 24, and the
  *       tx.fhir.org terminology tier only runs with --tx (CI treats it as advisory too).
  * GOVERNED BY: .github/workflows/verify.yml; verify/run-verify.ts (gate list is reused, not copied)
  * CORRECTNESS: NONE — orchestrator only; each gate and the HL7 validator name their own authority
@@ -140,8 +140,8 @@ const STAGES: Stage[] = [
 ];
 
 const major = Number(process.versions.node.split('.')[0]);
-if (major !== 22) {
-  console.warn(`ci-local: Node ${process.versions.node} — CI runs Node 22; results can differ.\n`);
+if (major !== 24) {
+  console.warn(`ci-local: Node ${process.versions.node} — CI runs Node 24; results can differ.\n`);
 }
 
 const results: { stage: Stage; outcome: Outcome; reason?: string }[] = [];
