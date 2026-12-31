@@ -1,5 +1,5 @@
 ---
-"@open-twin/provider-google-health": patch
+"@open-twin/provider-google-health": minor
 ---
 
 Declare Node 22 or newer. The Google libraries this package depends on already
