@@ -61,6 +61,8 @@ cross-connector decisions this package implements, and why.
 npm install @open-twin/provider-google-health
 ```
 
+Needs Node.js 22 or newer, because Google's own libraries do.
+
 ## Usage
 
 ```ts
